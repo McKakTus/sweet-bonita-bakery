@@ -1,16 +1,18 @@
-import 'dart:ui';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../helpers/image_paths.dart';
-import '../widgets/stroke_text.dart';
-import '../widgets/primary_button.dart';
+import '../widgets/slide_to_start_button.dart';
 
 import '../providers/storage_providers.dart';
 
 import 'create_account_screen.dart';
 import 'home_screen.dart';
 import 'login_screen.dart';
+import 'onboarding_screen.dart';
+import 'preference_quiz_screen.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -20,9 +22,11 @@ class SplashScreen extends ConsumerStatefulWidget {
   @override
   ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
+
 class _SplashScreenState extends ConsumerState<SplashScreen> {
   bool _isResolving = true;
   String? _targetRoute;
+  bool _hasLaunchedBefore = false;
 
   @override
   void initState() {
@@ -36,26 +40,46 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     final prefs = await ref.read(sharedPreferencesProvider.future);
     if (!mounted) return;
 
-    final profile = readActiveProfile(prefs);
+    final bool hasCompletedOnboarding = isOnboardingComplete(prefs);
+    final bool hasCompletedSurvey = isPreferenceSurveyComplete(prefs);
+    final bool hasLaunchedBefore = hasCompletedFirstLaunch(prefs);
+
     String next;
-    if (profile != null) {
-      next = HomeScreen.routeName;
+    if (!hasCompletedOnboarding) {
+      next = OnboardingScreen.routeName;
+    } else if (!hasCompletedSurvey) {
+      next = PreferenceQuizScreen.routeName;
     } else {
-      final profiles = readAllProfiles(prefs);
-      next = profiles.isNotEmpty
-          ? LoginScreen.routeName
-          : CreateAccountScreen.routeName;
+      final profile = readActiveProfile(prefs);
+      if (profile != null) {
+        next = HomeScreen.routeName;
+      } else {
+        final profiles = readAllProfiles(prefs);
+        next = profiles.isNotEmpty
+            ? LoginScreen.routeName
+            : CreateAccountScreen.routeName;
+      }
     }
 
     setState(() {
       _targetRoute = next;
       _isResolving = false;
+      _hasLaunchedBefore = hasLaunchedBefore;
     });
+
+    if (hasLaunchedBefore) {
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+      if (!mounted) return;
+      await _goNext();
+    }
   }
 
-  void _goNext() {
+  Future<void> _goNext() async {
     final route = _targetRoute;
     if (route == null || !mounted) return;
+    final prefs = await ref.read(sharedPreferencesProvider.future);
+    await setFirstLaunchComplete(prefs);
+    if (!mounted) return;
     Navigator.of(context).pushReplacementNamed(route);
   }
 
@@ -65,69 +89,117 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       fit: StackFit.expand,
       children: [
         Image.asset(Images.splah, fit: BoxFit.cover),
-        Container(color: Colors.black.withValues(alpha: 0.25)),
+        Container(color: Colors.black.withValues(alpha: 0.35)),
 
         Scaffold(
-          backgroundColor: Colors.transparent, 
+          backgroundColor: Colors.transparent,
           body: SafeArea(
-            child: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: SizedBox(
-                      width: 240,
-                      child: Image.asset(Images.logo),
-                    ),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(),
+                  Image(image: AssetImage(Images.logo), width: 240),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
+                    child: _hasLaunchedBefore
+                        ? const Center(child: _ReturningLoader())
+                        : SlideToStartButton(
+                            label: _targetRoute == OnboardingScreen.routeName
+                                ? 'Slide to tour the bakery'
+                                : 'Slide to reopen the ovens',
+                            onCompleted: () {
+                              _goNext();
+                            },
+                            enabled: !_isResolving && _targetRoute != null,
+                            loading: _isResolving,
+                          ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(32, 0, 32, 44),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const StrokeText(
-                        text: 'WELCOME TO',
-                        fontSize: 28,
-                        strokeColor: Color(0xFFD8D5EA),
-                        fillColor: Colors.white,
-                        shadowColor: Color(0xFF46557B),
-                        shadowBlurRadius: 2,
-                        height: 1.2,
-                      ),
-                      const SizedBox(height: 4),
-                      const StrokeText(
-                        text: 'CASINO WORDS SPIN',
-                        fontSize: 34,
-                        strokeColor: Color(0xFFD8D5EA),
-                        fillColor: Colors.white,
-                        shadowColor: Color(0xFF46557B),
-                        shadowBlurRadius: 2,
-                        height: 1.2,
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Spin the wheel, solve the word, earn the rewards',
-                        style: TextStyle(
-                          color: Colors.white54,
-                          fontSize: 16,
-                          height: 1.3,
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-                      PrimaryButton(
-                        label: 'Get Started',
-                        enabled: !_isResolving && _targetRoute != null,
-                        busy: _isResolving,
-                        onPressed: _targetRoute != null ? _goNext : null,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          )
+          ),
         ),
       ],
+    );
+  }
+}
+
+class _ReturningLoader extends StatefulWidget {
+  const _ReturningLoader();
+
+  @override
+  State<_ReturningLoader> createState() => _ReturningLoaderState();
+}
+
+class _ReturningLoaderState extends State<_ReturningLoader>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final Color active = colorScheme.primary;
+    final Color inactive = active.withOpacity(0.25);
+    const int dotCount = 10;
+    const double size = 62;
+    const double radius = size * 0.34;
+    const double dotSize = size * 0.14;
+
+    return SizedBox(
+      width: size,
+      height: size,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) {
+          return Stack(
+            alignment: Alignment.center,
+            children: List.generate(dotCount, (index) {
+              final double angle = (index / dotCount) * 2 * math.pi;
+              final double phase = (_controller.value + index / dotCount) % 1.0;
+              final double intensity =
+                  1 - (2 * (phase - 0.5).abs()).clamp(0.0, 1.0);
+              final double scale = 0.66 + (0.34 * intensity);
+              final Color color =
+                  Color.lerp(inactive, active, intensity) ??
+                  active.withOpacity(0.6);
+
+              return Transform.translate(
+                offset: Offset(
+                  radius * math.cos(angle),
+                  radius * math.sin(angle),
+                ),
+                child: Transform.scale(
+                  scale: scale,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                    child: SizedBox.square(dimension: dotSize),
+                  ),
+                ),
+              );
+            }),
+          );
+        },
+      ),
     );
   }
 }

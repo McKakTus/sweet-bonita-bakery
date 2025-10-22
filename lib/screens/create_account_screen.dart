@@ -1,11 +1,10 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../helpers/image_paths.dart';
 import '../providers/player_progress_provider.dart';
 import '../providers/storage_providers.dart';
+import '../widgets/snackbar.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stroke_text.dart';
 
@@ -59,7 +58,11 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
       if (!mounted) return;
       setState(() => _isSaving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Profile "$trimmedName" already exists. Try logging in.')),
+        buildAppSnackBar(
+          'Baker "$trimmedName" already exists. Try logging in.',
+          icon: Icons.error_outline_rounded,
+          accentColor: const Color(0xFFFF6E6E),
+        ),
       );
       return;
     }
@@ -115,7 +118,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                           child: Column(
                             children: [
                               const StrokeText(
-                                text: 'WELCOME',
+                                text: 'WELCOME, BAKER',
                                 fontSize: 48,
                                 strokeColor: Color(0xFFD8D5EA),
                                 fillColor: Colors.white,
@@ -127,7 +130,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                               const SizedBox(height: 18),
 
                               const Text(
-                                'Pick an avatar to represent you.',
+                                'Choose your chef look and name your signature style.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: Colors.white54,
@@ -168,7 +171,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                         fontSize: 20,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: 'Display name',
+                                        labelText: 'Baker name',
                                         labelStyle: const TextStyle(
                                           color: Color(0xFFFFFFFF),
                                           fontSize: 18,
@@ -176,7 +179,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                         floatingLabelStyle: TextStyle(
                                           color: Colors.white,
                                         ),
-                                        hintText: 'e.g. Jony',
+                                        hintText: 'e.g. Luna the Baker',
                                         hintStyle: const TextStyle(
                                           color: Color(0xFFFFFFFF),
                                         ),
@@ -223,7 +226,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                     const SizedBox(height: 24),
 
                                     PrimaryButton(
-                                      label: 'Create profile',
+                                      label: 'Start baking',
                                       onPressed: _saveAndContinue,
                                       busy: _isSaving,
                                       enabled: !_isSaving,
@@ -242,7 +245,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                           LoginScreen.routeName,
                                         ),
                                 child: const Text(
-                                  'Already have a profile? Log in',
+                                  'Already baking here? Log in',
                                   style: TextStyle(color: Colors.white70),
                                 ),
                               ),

@@ -1,32 +1,26 @@
-import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../helpers/image_paths.dart';
-
-import '../widgets/header.dart';
-import '../widgets/wheel_display.dart';
-import '../widgets/stroke_text.dart';
-import '../widgets/primary_button.dart';
-
 import '../models/player_progress.dart';
+import '../models/recipe.dart';
 import '../models/wheel_segment.dart';
-import '../models/word_challenge.dart';
-
 import '../providers/player_progress_provider.dart';
+import '../providers/recipe_providers.dart';
 import '../providers/storage_providers.dart';
 import '../providers/wheel_config_provider.dart';
-import '../providers/word_providers.dart';
+import '../widgets/snackbar.dart';
+import '../widgets/header.dart';
+import '../widgets/stroke_text.dart';
+import '../widgets/wheel_display.dart';
 
-import 'word_quiz_screen.dart';
-import 'stats_screen.dart';
-import 'login_screen.dart';
 import 'create_account_screen.dart';
+import 'login_screen.dart';
+import 'recipe_screen.dart';
+import 'stats_screen.dart';
 
 class SpinScreen extends ConsumerStatefulWidget {
   const SpinScreen({super.key});
@@ -46,34 +40,25 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
 
   List<WheelSegmentConfig> _wheelSegments = const [];
   String? _segmentSignature;
-  WheelSegmentConfig? _pendingSegment;
-  int? _activeBet;
   bool _isSpinning = false;
-  bool _isRedirecting = false;
-  LevelUpEvent? _pendingLevelUp;
-  LevelUpEvent? _deferredLevelUp;
-  JackpotReward? _pendingJackpotReward;
-  late final ConfettiController _confettiController;
-  Timer? _levelUpTimer;
+  Recipe? _pendingRecipe;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 5200),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed) {
-          _handleSpinCompleted();
-        }
-      });
-    _confettiController = ConfettiController(duration: const Duration(seconds: 2));
+    _controller =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 5000),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed) {
+            _handleSpinCompleted();
+          }
+        });
   }
 
   @override
   void dispose() {
-    _levelUpTimer?.cancel();
-    _confettiController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -83,28 +68,7 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     final wheelConfig = ref.watch(wheelConfigProvider);
     final profileAsync = ref.watch(activeProfileProvider);
     final progressAsync = ref.watch(playerProgressProvider);
-    ref.listen<LevelUpEvent?>(levelUpEventProvider, (previous, event) {
-      if (event == null || !mounted) return;
-      if (_pendingJackpotReward != null) {
-        setState(() => _deferredLevelUp = event);
-      } else {
-        _showLevelUp(event);
-      }
-      ref.read(levelUpEventProvider.notifier).state = null;
-    });
-    ref.listen<JackpotReward?>(jackpotRewardProvider, (previous, reward) {
-      if (reward == null || !mounted) return;
-      setState(() {
-        _pendingJackpotReward = reward;
-        if (_pendingLevelUp != null) {
-          _deferredLevelUp = _pendingLevelUp;
-          _pendingLevelUp = null;
-        }
-      });
-      _confettiController.play();
-      _levelUpTimer?.cancel();
-      ref.read(jackpotRewardProvider.notifier).state = null;
-    });
+    final recipesAsync = ref.watch(unlockedRecipesProvider);
 
     return Stack(
       fit: StackFit.expand,
@@ -112,7 +76,7 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
         Image.asset(Images.background, fit: BoxFit.cover),
         BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
-          child: Container(color: Colors.black.withAlpha(26)),
+          child: Container(color: Colors.black.withValues(alpha: 0.2)),
         ),
         Scaffold(
           backgroundColor: Colors.transparent,
@@ -123,22 +87,22 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
                 return const Center(child: CircularProgressIndicator());
               }
 
-              return progressAsync.when(
-                data: (progress) {
-                  _ensureWheelSegments(wheelConfig);
-                  final remainingAsync = ref.watch(remainingWordChallengesProvider);
-                  return remainingAsync.when(
-                    data: (remaining) => _buildContent(
+              return recipesAsync.when(
+                data: (recipes) => progressAsync.when(
+                  data: (progress) {
+                    _ensureWheelSegments(wheelConfig);
+                    return _buildContent(
                       context,
                       profile,
                       progress,
                       wheelConfig,
-                      remaining.isEmpty,
-                    ),
-                    loading: () => const Center(child: CircularProgressIndicator()),
-                    error: (error, _) => _ErrorState(message: error.toString()),
-                  );
-                },
+                      recipes,
+                    );
+                  },
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (error, _) => _ErrorState(message: error.toString()),
+                ),
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => _ErrorState(message: error.toString()),
               );
@@ -151,8 +115,104 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     );
   }
 
+  Widget _buildContent(
+    BuildContext context,
+    ProfileData profile,
+    PlayerProgress progress,
+    WheelConfig config,
+    List<Recipe> recipes,
+  ) {
+    _ensureValidBet(progress, config);
+    final int bet = 0;
+    final bool hasSegments = _wheelSegments.isNotEmpty;
+    final bool hasChips = progress.chips >= bet;
+    final bool hasRecipes = recipes.isNotEmpty;
+    final bool canSpin = !_isSpinning && hasSegments && hasChips && hasRecipes;
+
+    return Column(
+      children: [
+        ProfileHeader(
+          userName: profile.name,
+          avatarIndex: profile.avatarIndex,
+          progress: progress,
+          onStatsTap: () =>
+              Navigator.of(context).pushNamed(StatsScreen.routeName),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              children: [
+                const SizedBox(height: 44),
+                const StrokeText(
+                  text: 'SPIN FOR A RECIPE',
+                  fontSize: 36,
+                  strokeColor: Color(0xFFD8D5EA),
+                  fillColor: Colors.white,
+                  shadowColor: Color(0xFF46557B),
+                  shadowBlurRadius: 4,
+                  shadowOffset: Offset(0, 3),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Discover your next bake! Spin to\n reveal a featured recipe',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white70, fontSize: 16),
+                ),
+                const SizedBox(height: 24),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: hasSegments
+                        ? _WheelDock(
+                            child: WheelDisplay(
+                              controller: _controller,
+                              rotationAnimation: _rotationAnimation,
+                              currentRotation: _currentRotation,
+                              labels: _wheelSegments
+                                  .map(
+                                    (segment) =>
+                                        segment.displayName.toUpperCase(),
+                                  )
+                                  .toList(growable: false),
+                              enabled: canSpin,
+                              onSpinPressed: () => _onWheelTapped(
+                                progress,
+                                config,
+                                recipes,
+                                hasSegments,
+                                hasChips,
+                                hasRecipes,
+                              ),
+                            ),
+                          )
+                        : const SizedBox(
+                            width: 48,
+                            height: 48,
+                            child: CircularProgressIndicator(),
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                if (!hasRecipes)
+                  const Text(
+                    'Add more recipes in the shop to keep spinning.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white60),
+                  ),
+                const SizedBox(height: 24),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   void _ensureWheelSegments(WheelConfig config) {
-    final signature = config.segments.map((segment) => segment.id.name).join('|');
+    final signature = config.segments
+        .map((segment) => '${segment.id.name}:${segment.displayName}')
+        .join('|');
     if (_segmentSignature == signature) {
       return;
     }
@@ -165,147 +225,64 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     });
   }
 
-  Widget _buildContent(
-    BuildContext context,
-    ProfileData profile,
-    PlayerProgress progress,
-    WheelConfig config,
-    bool noWordsRemaining,
-  ) {
-    _ensureValidBet(progress, config);
-    final int bet = _effectiveBet(progress, config);
-    final bool hasSegments = _wheelSegments.isNotEmpty;
-    final bool hasChips = progress.chips >= bet;
-    final bool canSpin = !_isSpinning && hasSegments && hasChips && !noWordsRemaining;
-
-    return Stack(
-      children: [
-        Column(
-          children: [
-            ProfileHeader(
-              userName: profile.name,
-              avatarIndex: profile.avatarIndex,
-              progress: progress,
-              onStatsTap: () => Navigator.of(context).pushNamed(StatsScreen.routeName),
-            ),
-            if (noWordsRemaining)
-              Expanded(
-                child: Center(
-                  child: _EmptyState(onResetTap: () => _showResetDialog(context)),
-                ),
-              )
-            else
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 44),
-                      const StrokeText(
-                        text: 'SPIN THE WHEEL',
-                        fontSize: 44,
-                        strokeColor: Color(0xFFD8D5EA),
-                        fillColor: Colors.white,
-                        shadowColor: Color(0xFF46557B),
-                        shadowBlurRadius: 4,
-                        shadowOffset: Offset(0, 3),
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Tap the wheel to discover your\n next word puzzle.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white70, fontSize: 18),
-                      ),
-                      const SizedBox(height: 12),
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.bottomCenter,
-                          child: hasSegments
-                              ? _WheelDock(
-                                  child: WheelDisplay(
-                                    controller: _controller,
-                                    rotationAnimation: _rotationAnimation,
-                                    currentRotation: _currentRotation,
-                                    labels: _wheelSegments
-                                        .map((segment) =>
-                                            segment.displayName.toUpperCase())
-                                        .toList(growable: false),
-                                    enabled: canSpin,
-                                    onSpinPressed: () => _onWheelTapped(
-                                      progress,
-                                      config,
-                                      hasSegments,
-                                      hasChips,
-                                      noWordsRemaining,
-                                    ),
-                                  ),
-                                )
-                              : const SizedBox(
-                                  width: 48,
-                                  height: 48,
-                                  child: CircularProgressIndicator(),
-                                ),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      if (!hasChips)
-                        const Padding(
-                          padding: EdgeInsets.only(top: 4),
-                          child: Text(
-                            'Not enough chips. Earn more to keep playing.',
-                            style: TextStyle(color: Colors.redAccent),
-                          ),
-                        ),
-                      const SizedBox(height: 28),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
-        if (_pendingJackpotReward != null)
-          _JackpotCelebration(
-            reward: _pendingJackpotReward!,
-            controller: _confettiController,
-            onDismiss: _dismissJackpotReward,
-          )
-        else if (_pendingLevelUp != null)
-          _LevelUpCelebration(
-            event: _pendingLevelUp!,
-            onDismiss: _dismissLevelUp,
-          ),
-      ],
-    );
-  }
-
   void _ensureValidBet(PlayerProgress progress, WheelConfig config) {
-    if (progress.currentBet > 0) {
-      return;
-    }
+    if (progress.currentBet == 0) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref.read(playerProgressProvider.notifier).setCurrentBet(config.spinCost);
+      ref.read(playerProgressProvider.notifier).setCurrentBet(0);
     });
+  }
+
+  void _onWheelTapped(
+    PlayerProgress progress,
+    WheelConfig config,
+    List<Recipe> recipes,
+    bool hasSegments,
+    bool hasChips,
+    bool hasRecipes,
+  ) {
+    if (_isSpinning || !hasSegments) return;
+    if (!hasRecipes) {
+      _showSnack(
+        'No recipes available. Unlock more in the shop.',
+        icon: Icons.storefront_outlined,
+        accentColor: const Color(0xFF6DD3FF),
+      );
+      return;
+    }
+    _handleSpinPressed(progress, config, recipes);
   }
 
   Future<void> _handleSpinPressed(
     PlayerProgress progress,
     WheelConfig config,
+    List<Recipe> recipes,
   ) async {
     if (_wheelSegments.isEmpty || _isSpinning) {
       return;
     }
-    final bet = _effectiveBet(progress, config);
-    if (progress.chips < bet) {
-      _showSnack('Not enough chips to spin.');
+
+    final cooked = progress.cookedRecipeIds;
+    final int segmentCount = _wheelSegments.length;
+    final int targetIndex = _random.nextInt(segmentCount);
+    final WheelSegmentConfig segment = _wheelSegments[targetIndex];
+    const int bet = 0;
+    await ref.read(playerProgressProvider.notifier).setCurrentBet(bet);
+
+    final Recipe? selectedRecipe = _selectRecipeForSegment(
+      segment,
+      recipes,
+      cooked,
+    );
+    if (selectedRecipe == null) {
+      _showSnack(
+        'Could not find a recipe for this segment.',
+        icon: Icons.search_off_outlined,
+        accentColor: const Color(0xFFFFAF28),
+      );
       return;
     }
 
-    await ref.read(playerProgressProvider.notifier).spendChips(bet);
-    _activeBet = bet;
-
-    final int segmentCount = _wheelSegments.length;
-    final int targetIndex = _random.nextInt(segmentCount);
     final double segmentAngle = (2 * math.pi) / segmentCount;
     final double currentNorm = _normalizeAngle(_currentRotation);
     final double targetNorm = _normalizeAngle(-targetIndex * segmentAngle);
@@ -321,39 +298,16 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     _rotationAnimation = Tween<double>(
       begin: _currentRotation,
       end: finalRotation,
-    ).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutQuart),
-    );
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutQuart));
 
     setState(() {
       _isSpinning = true;
-      _pendingSegment = _wheelSegments[targetIndex];
+      _pendingRecipe = selectedRecipe;
     });
 
     _controller
       ..reset()
       ..forward();
-  }
-
-  void _onWheelTapped(
-    PlayerProgress progress,
-    WheelConfig config,
-    bool hasSegments,
-    bool hasChips,
-    bool noWordsRemaining,
-  ) {
-    if (_isSpinning || !hasSegments) {
-      return;
-    }
-    if (noWordsRemaining) {
-      _showSnack('No words available for this segment right now. Reset your progress to continue.');
-      return;
-    }
-    if (!hasChips) {
-      _showSnack('Not enough chips to spin.');
-      return;
-    }
-    _handleSpinPressed(progress, config);
   }
 
   void _handleSpinCompleted() {
@@ -366,119 +320,88 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
       _isSpinning = false;
     });
 
-    final segment = _pendingSegment;
-    _pendingSegment = null;
-    if (segment != null) {
-      _openSegmentResult(segment);
-    }
-  }
+    final recipe = _pendingRecipe;
+    _pendingRecipe = null;
 
-  Future<void> _openSegmentResult(WheelSegmentConfig segment) async {
-    final bet = _activeBet ?? ref.read(playerProgressProvider).value?.currentBet ?? 0;
-    _activeBet = null;
-
-    final allWords = await ref.read(wordChallengesProvider.future);
-    final progressValue = ref.read(playerProgressProvider).value;
-    final used = progressValue?.completedWordIds ?? <String>{};
-
-    final WordChallenge? challenge =
-        await _prepareChallengeForSegment(segment, allWords, used);
-    if (!mounted) return;
-
-    if (challenge == null) {
-      if (bet > 0) {
-        await ref.read(playerProgressProvider.notifier).addChips(bet);
-      }
-      _showSnack('No words available for this segment right now.');
+    if (recipe == null) {
+      _showSnack(
+        'Something went wrong. Please try again.',
+        icon: Icons.error_outline_rounded,
+        accentColor: const Color(0xFFFF6E6E),
+      );
       return;
     }
 
+    _openRecipe(recipe);
+  }
+
+  Future<void> _openRecipe(Recipe recipe) async {
     final result = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => WordQuizScreen(
-          challenge: challenge,
-          segmentId: segment.id,
-          bet: bet,
-          rewardMultiplier: segment.rewardMultiplier,
-          penaltyMultiplier: segment.penaltyMultiplier,
-          modifiers: segment.modifiers,
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => RecipeScreen(recipe: recipe)),
     );
 
     if (result == true) {
-      HapticFeedback.mediumImpact();
-      if (segment.modifiers.contains(WheelModifierType.jackpotMeter)) {
-        await ref.read(playerProgressProvider.notifier).advanceJackpot(20);
-      } else {
-        await ref.read(playerProgressProvider.notifier).advanceJackpot(5);
-      }
+      ref.invalidate(playerProgressProvider);
     }
-
-    ref.invalidate(playerProgressProvider);
-    ref.invalidate(remainingWordChallengesProvider);
   }
 
-  Future<WordChallenge?> _prepareChallengeForSegment(
+  Recipe? _selectRecipeForSegment(
     WheelSegmentConfig segment,
-    List<WordChallenge> allWords,
-    Set<String> used,
-  ) async {
-    final pool = _buildWordPool(allWords, used);
-    if (pool.isEmpty) return null;
+    List<Recipe> recipes,
+    Set<String> cooked,
+  ) {
+    if (recipes.isEmpty) return null;
 
-    WordChallenge? base = _pickWordForSegment(segment, pool);
-    if (base == null) return null;
-
-    WordChallenge? alternate;
-
-    if (segment.modifiers.contains(WheelModifierType.doubleDown)) {
-      alternate = _pickAlternateWord(pool, excludeIds: {base.id});
-      if (alternate != null) {
-        base = base.copyWith(
-          comboAnswers: <String>[
-            ...?base.comboAnswers,
-            alternate.answer,
-          ],
-        );
+    RecipeDifficulty? targetDifficulty;
+    final difficultyLabel = segment.baseDifficulty.trim().toLowerCase();
+    for (final difficulty in RecipeDifficulty.values) {
+      if (difficulty.name == difficultyLabel) {
+        targetDifficulty = difficulty;
+        break;
       }
     }
 
-    if (segment.modifiers.contains(WheelModifierType.wildcardChoice)) {
-      alternate ??= _pickAlternateWord(pool, excludeIds: {base.id});
-      final alternateWord = alternate;
-      if (alternateWord == null) {
-        return base;
+    List<Recipe> candidates = recipes;
+    if (targetDifficulty != null) {
+      final filtered = recipes
+          .where((recipe) => recipe.difficulty == targetDifficulty!)
+          .toList();
+      if (filtered.isNotEmpty) {
+        candidates = filtered;
       }
-      final resolvedAlternate = segment.modifiers.contains(WheelModifierType.doubleDown)
-          ? alternateWord.copyWith(
-              comboAnswers: <String>[
-                ...?alternateWord.comboAnswers,
-                base.answer,
-              ],
-            )
-          : alternateWord;
-      if (!mounted) {
-        return base;
-      }
-      final choice = await _showWildcardChoice(base, resolvedAlternate);
-      if (choice == null) {
-        return null;
-      }
-      base = choice;
     }
 
-    return base;
+    final freshCandidates = candidates
+        .where((recipe) => !cooked.contains(recipe.id))
+        .toList(growable: false);
+    if (freshCandidates.isEmpty) {
+      return null;
+    }
+    return freshCandidates[_random.nextInt(freshCandidates.length)];
   }
 
-  List<WordChallenge> _buildWordPool(
-    List<WordChallenge> allWords,
-    Set<String> used,
-  ) {
-    final unused =
-        allWords.where((word) => !used.contains(word.id)).toList(growable: false);
-    if (unused.isNotEmpty) return unused;
-    return List<WordChallenge>.from(allWords);
+  void _redirectToAuth() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final prefs = await ref.read(sharedPreferencesProvider.future);
+      final profiles = readAllProfiles(prefs);
+      if (!mounted) return;
+      final route = profiles.isEmpty
+          ? CreateAccountScreen.routeName
+          : LoginScreen.routeName;
+      Navigator.of(context).pushNamedAndRemoveUntil(route, (route) => false);
+    });
+  }
+
+  void _showSnack(
+    String message, {
+    IconData icon = Icons.info_outline_rounded,
+    Color accentColor = const Color(0xFFFFAF28),
+  }) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      buildAppSnackBar(message, icon: icon, accentColor: accentColor),
+    );
   }
 
   List<WheelSegmentConfig> _expandSegments(List<WheelSegmentConfig> segments) {
@@ -492,237 +415,10 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     return expanded.isEmpty ? segments : expanded;
   }
 
-  WordChallenge? _pickWordForSegment(
-    WheelSegmentConfig segment,
-    List<WordChallenge> pool,
-  ) {
-    if (pool.isEmpty) return null;
-    final difficulty = segment.baseDifficulty.toLowerCase();
-    if (segment.modifiers.contains(WheelModifierType.randomizer)) {
-      return pool[_random.nextInt(pool.length)];
-    }
-    final matches = pool
-        .where((word) => (word.difficulty ?? 'easy').toLowerCase() == difficulty)
-        .toList(growable: false);
-    final candidates = matches.isNotEmpty ? matches : pool;
-    return candidates[_random.nextInt(candidates.length)];
-  }
-
-  WordChallenge? _pickAlternateWord(
-    List<WordChallenge> pool, {
-    Set<String>? excludeIds,
-  }) {
-    final candidates = pool
-        .where((word) => !(excludeIds?.contains(word.id) ?? false))
-        .toList(growable: false);
-    if (candidates.isEmpty) return null;
-    return candidates[_random.nextInt(candidates.length)];
-  }
-
-  Future<WordChallenge?> _showWildcardChoice(
-    WordChallenge primary,
-    WordChallenge alternate,
-  ) {
-    return showDialog<WordChallenge>(
-      context: context,
-      barrierColor: Colors.black.withOpacity(0.75),
-      builder: (context) {
-        return AlertDialog(
-          title: const StrokeText(
-            text: 'Choose your word category',
-            fontSize: 18,
-            textAlign: TextAlign.center,
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _WildcardOption(
-                challenge: primary,
-                onTap: () => Navigator.of(context).pop(primary),
-              ),
-              const SizedBox(height: 12),
-              _WildcardOption(
-                challenge: alternate,
-                onTap: () => Navigator.of(context).pop(alternate),
-              ),
-            ],
-          ),
-          actions: [
-            PrimaryButton(
-              onPressed: () => Navigator.of(context).pop(null),
-              label: 'Cancel',
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  void _redirectToAuth() {
-    if (_isRedirecting) return;
-    _isRedirecting = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final prefs = await ref.read(sharedPreferencesProvider.future);
-      final profiles = readAllProfiles(prefs);
-      if (!mounted) return;
-      final route = profiles.isEmpty
-          ? CreateAccountScreen.routeName
-          : LoginScreen.routeName;
-      Navigator.of(context)
-          .pushNamedAndRemoveUntil(route, (route) => false);
-    });
-  }
-
   double _normalizeAngle(double angle) {
-    final double twoPi = 2 * math.pi;
-    angle = angle % twoPi;
-    if (angle < 0) angle += twoPi;
-    return angle;
-  }
-
-  int _effectiveBet(PlayerProgress progress, WheelConfig config) {
-    final bet = progress.currentBet;
-    return bet > 0 ? bet : config.spinCost;
-  }
-
-  void _showSnack(String message) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  void _showLevelUp(LevelUpEvent event) {
-    if (!mounted) return;
-    setState(() => _pendingLevelUp = event);
-    _confettiController.play();
-    _levelUpTimer?.cancel();
-    _levelUpTimer = Timer(const Duration(seconds: 5), () {
-      if (!mounted) return;
-      _dismissLevelUp();
-    });
-  }
-
-  void _dismissLevelUp() {
-    _levelUpTimer?.cancel();
-    if (!mounted) return;
-    setState(() => _pendingLevelUp = null);
-  }
-
-  void _dismissJackpotReward() {
-    if (!mounted) return;
-    LevelUpEvent? deferred;
-    setState(() {
-      _pendingJackpotReward = null;
-      deferred = _deferredLevelUp;
-      _deferredLevelUp = null;
-    });
-    if (deferred != null) {
-      _showLevelUp(deferred!);
-    }
-  }
-
-  Future<void> _showResetDialog(BuildContext context) async {
-    final shouldReset = await showDialog<bool>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF1C1C1C),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: const Text(
-            'You\'ve completed all words!',
-            style: TextStyle(color: Colors.white),
-          ),
-          content: const Text(
-            'Reset your progress to spin again from the beginning?',
-            style: TextStyle(color: Color(0xFFB5B5B5)),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Not now', style: TextStyle(fontSize: 16)),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFFF6D736),
-                foregroundColor: Colors.black,
-              ),
-              onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Reset', style: TextStyle(fontSize: 16)),
-            ),
-          ],
-        );
-      },
-    );
-
-    if (shouldReset == true && mounted) {
-      await ref.read(playerProgressProvider.notifier).resetProgress();
-    }
-  }
-}
-
-class _WheelDock extends StatelessWidget {
-  const _WheelDock({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width + 180;
-    final wheelSize = screenWidth;
-    final visibleHeight = wheelSize * 0.85;
-
-    return SizedBox(
-      width: double.infinity,
-      height: visibleHeight,
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.topCenter,
-        children: [
-          Positioned(
-            top: 140,
-            child: SizedBox(
-              width: wheelSize,
-              height: wheelSize,
-              child: child,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _EmptyState extends StatelessWidget {
-  const _EmptyState({required this.onResetTap});
-
-  final VoidCallback onResetTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 280,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text(
-            'All words completed!',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 24),
-          ),
-          const SizedBox(height: 18),
-          PrimaryButton(
-            onPressed: onResetTap,
-            label: 'Reset Progress',
-            uppercase: true,
-            textStyle: const TextStyle(fontSize: 26),
-          )
-        ],
-      ),
-    );
+    final twoPi = 2 * math.pi;
+    final normalized = angle % twoPi;
+    return normalized < 0 ? normalized + twoPi : normalized;
   }
 }
 
@@ -753,306 +449,29 @@ class _ErrorState extends StatelessWidget {
   }
 }
 
-class _LevelUpCelebration extends StatelessWidget {
-  const _LevelUpCelebration({
-    required this.event,
-    required this.onDismiss,
-  });
+class _WheelDock extends StatelessWidget {
+  const _WheelDock({required this.child});
 
-  final LevelUpEvent event;
-  final VoidCallback onDismiss;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Positioned.fill(
+    final screenWidth = MediaQuery.of(context).size.width + 180;
+    final wheelSize = screenWidth;
+    final visibleHeight = wheelSize * 0.85;
+
+    return SizedBox(
+      width: double.infinity,
+      height: visibleHeight,
       child: Stack(
-        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        alignment: Alignment.topCenter,
         children: [
-          GestureDetector(
-            onTap: onDismiss,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  Images.winConfetii,
-                  fit: BoxFit.cover,
-                ),
-                Container(color: Colors.black.withOpacity(0.25)),
-              ],
-            ),
-          ),
-          Center(
-            child: GestureDetector(
-              onTap: onDismiss,
-              child: Container(
-                constraints: const BoxConstraints(maxWidth: 300),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const SizedBox(height: 10),
-                    const StrokeText(
-                      text: 'Level Up!',
-                      fontSize: 42,
-                    ),
-                    const SizedBox(height: 8),
-                    RichText(
-                      text: TextSpan(
-                        style: const TextStyle(
-                          color: Colors.white54, 
-                          fontSize: 16,
-                          fontFamily: 'Cookies',
-                        ),
-                        children: [
-                          const TextSpan(text: 'You reached '), 
-                          TextSpan(
-                            text: event.label, 
-                            style: const TextStyle(
-                              color: Color(0xFFFF2A5F), 
-                            ),
-                          ),
-                          const TextSpan(text: '.'), 
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          Positioned(
+            top: 140,
+            child: SizedBox(width: wheelSize, height: wheelSize, child: child),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _JackpotCelebration extends StatelessWidget {
-  const _JackpotCelebration({
-    required this.reward,
-    required this.controller,
-    required this.onDismiss,
-  });
-
-  final JackpotReward reward;
-  final ConfettiController? controller;
-  final VoidCallback onDismiss;
-
-  @override
-  Widget build(BuildContext context) {
-    final boostEntries = reward.boosts.entries
-        .where((entry) => entry.value > 0)
-        .toList(growable: false);
-    return Positioned.fill(
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          GestureDetector(
-            onTap: onDismiss,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  Images.winConfetii,
-                  fit: BoxFit.cover,
-                ),
-                Container(color: Colors.black.withOpacity(0.45)),
-              ],
-            ),
-          ),
-          Material(
-            color: Colors.transparent,
-            child: Container(
-              constraints: const BoxConstraints(maxWidth: 340),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.casino, color: Color(0xFFFFAF28), size: 56),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Jackpot Unlocked!',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 26,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Your spins filled the jackpot meter. Collect your bonus loot!',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white70, fontSize: 15),
-                  ),
-                  const SizedBox(height: 24),
-                  _JackpotRewardTile(
-                    icon: Icons.local_fire_department,
-                    label: 'Bonus Chips',
-                    value: '+${reward.chips}',
-                  ),
-                  if (boostEntries.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: boostEntries
-                          .map(
-                            (entry) => Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: _JackpotRewardTile(
-                                icon: _boostIcon(entry.key),
-                                label: _boostLabel(entry.key),
-                                value: '×${entry.value}',
-                              ),
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
-                  ],
-                  const SizedBox(height: 18),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: onDismiss,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFFAF28),
-                        foregroundColor: Colors.black,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        textStyle: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      child: const Text('Collect Rewards'),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  static IconData _boostIcon(BoostType type) {
-    switch (type) {
-      case BoostType.reSpin:
-        return Icons.shuffle_rounded;
-      case BoostType.revealLetter:
-        return Icons.lightbulb_outline;
-      case BoostType.swapTiles:
-        return Icons.swap_horiz_rounded;
-      case BoostType.timeFreeze:
-        return Icons.ac_unit_rounded;
-      case BoostType.streakShield:
-        return Icons.shield_outlined;
-    }
-  }
-
-  static String _boostLabel(BoostType type) {
-    switch (type) {
-      case BoostType.reSpin:
-        return 'Tile Shuffle Boost';
-      case BoostType.revealLetter:
-        return 'Reveal Letter Boost';
-      case BoostType.swapTiles:
-        return 'Swap Tiles Boost';
-      case BoostType.timeFreeze:
-        return 'Time Freeze Boost';
-      case BoostType.streakShield:
-        return 'Streak Shield Boost';
-    }
-  }
-}
-
-class _JackpotRewardTile extends StatelessWidget {
-  const _JackpotRewardTile({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      decoration: BoxDecoration(
-        color: const Color(0xFF2A2A2A),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.white10),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, color: const Color(0xFFFFAF28), size: 24),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              label,
-              style: const TextStyle(color: Colors.white70, fontSize: 15),
-            ),
-          ),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _WildcardOption extends StatelessWidget {
-  const _WildcardOption({required this.challenge, required this.onTap});
-
-  final WordChallenge challenge;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: const Color(0xFF242424),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFe58923)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              challenge.category,
-              style: const TextStyle(
-                color: Color(0xFFFFAF28),
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Difficulty: ${(challenge.difficulty ?? 'Easy').toUpperCase()}',
-              style: const TextStyle(color: Colors.white70, fontSize: 13),
-            ),
-            if (challenge.hint != null && challenge.hint!.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(
-                challenge.hint!,
-                style: const TextStyle(color: Colors.white54, fontSize: 12),
-              ),
-            ],
-          ],
-        ),
       ),
     );
   }

@@ -46,7 +46,7 @@ class PrimaryButton extends StatelessWidget {
     final Color baseFillColor = textStyle?.color ?? Colors.white54;
     final Color textFillColor = canTap
         ? baseFillColor
-        : baseFillColor.withOpacity(0.6);
+        : baseFillColor.withValues(alpha: 0.6);
 
     final String? displayLabel = label is String
         ? (uppercase ? (label as String).toUpperCase() : label as String)

@@ -3,29 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/player_progress.dart';
 import 'storage_providers.dart';
 
-const int _kStartingChips = 250;
-const int _kDefaultBet = 12;
-const int _kJackpotMax = 100;
-const int _kJackpotChipReward = 200;
-const Map<BoostType, int> _kJackpotBoostRewards = {
-  BoostType.reSpin: 1,
-  BoostType.revealLetter: 1,
-  BoostType.swapTiles: 1,
-  BoostType.timeFreeze: 1,
-  BoostType.streakShield: 1,
-};
-const Map<BoostType, int> _kBoostStorePrices = {
-  BoostType.reSpin: 60,
-  BoostType.swapTiles: 75,
-  BoostType.revealLetter: 90,
-  BoostType.timeFreeze: 120,
-  BoostType.streakShield: 150,
-};
-
-int boostStorePrice(BoostType type) => _kBoostStorePrices[type] ?? 100;
-
-Map<BoostType, int> get boostStorePrices =>
-    Map<BoostType, int>.unmodifiable(_kBoostStorePrices);
+const int _kStartingChips = 0;
+const int _kDefaultBet = 0;
 
 class LevelUpEvent {
   LevelUpEvent(this.level, this.label);
@@ -35,15 +14,6 @@ class LevelUpEvent {
 }
 
 final levelUpEventProvider = StateProvider<LevelUpEvent?>((ref) => null);
-
-class JackpotReward {
-  const JackpotReward({required this.chips, required this.boosts});
-
-  final int chips;
-  final Map<BoostType, int> boosts;
-}
-
-final jackpotRewardProvider = StateProvider<JackpotReward?>((ref) => null);
 
 class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
   late String _profileId;
@@ -56,8 +26,8 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
       composeProfileKey(usedQuestionsKeyBase, _profileId);
   String _betKey() => composeProfileKey(currentBetKeyBase, _profileId);
   String _streakKey() => composeProfileKey(streakKeyBase, _profileId);
-  String _jackpotKey() => composeProfileKey(jackpotKeyBase, _profileId);
-  String _boostsKey() => composeProfileKey(boostsKeyBase, _profileId);
+  String _ownedRecipesKey() => composeProfileKey(ownedRecipesKeyBase, _profileId);
+  String _cookedRecipesKey() => composeProfileKey(cookedRecipesKeyBase, _profileId);
 
   @override
   Future<PlayerProgress> build() async {
@@ -80,9 +50,8 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
 
     final currentBet = prefs.getInt(_betKey()) ?? _kDefaultBet;
     final streak = prefs.getInt(_streakKey()) ?? 0;
-    final jackpot = prefs.getInt(_jackpotKey()) ?? 0;
-    final boostsRaw = prefs.getString(_boostsKey());
-    final boostInventory = decodeBoostInventory(boostsRaw);
+    final ownedRecipes = prefs.getStringList(_ownedRecipesKey()) ?? <String>[];
+    final cookedRecipes = prefs.getStringList(_cookedRecipesKey()) ?? used;
 
     return PlayerProgress(
       xp: xp,
@@ -90,8 +59,8 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
       completedWordIds: used.toSet(),
       currentBet: currentBet,
       streak: streak,
-      jackpotProgress: jackpot.clamp(0, _kJackpotMax).toInt(),
-      boostInventory: boostInventory,
+      ownedRecipeIds: ownedRecipes.toSet(),
+      cookedRecipeIds: cookedRecipes.toSet(),
     );
   }
 
@@ -129,7 +98,6 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
   }
 
   Future<void> setCurrentBet(int amount) async {
-    if (amount <= 0) return;
     final current = await _ensureValue();
     final updated = current.copyWith(currentBet: amount);
     await _persist(updated);
@@ -151,100 +119,6 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
     state = AsyncData(updated);
   }
 
-  Future<void> advanceJackpot(int amount) async {
-    if (amount == 0) return;
-    final current = await _ensureValue();
-    final int total = current.jackpotProgress + amount;
-    final bool triggered = total >= _kJackpotMax;
-    final int remainder = triggered
-        ? total % _kJackpotMax
-        : total.clamp(0, _kJackpotMax);
-
-    final inventory = Map<BoostType, int>.from(current.boostInventory);
-    int chips = current.chips;
-    JackpotReward? reward;
-
-    if (triggered) {
-      reward = JackpotReward(
-        chips: _kJackpotChipReward,
-        boosts: Map<BoostType, int>.unmodifiable(_kJackpotBoostRewards),
-      );
-      chips = (chips + reward.chips).clamp(0, 1 << 31).toInt();
-      reward.boosts.forEach((type, count) {
-        if (count <= 0) return;
-        inventory[type] = (inventory[type] ?? 0) + count;
-      });
-    }
-
-    final updated = current.copyWith(
-      jackpotProgress: remainder,
-      chips: chips,
-      boostInventory: inventory,
-    );
-    await _persist(updated);
-    state = AsyncData(updated);
-
-    if (reward != null) {
-      ref.read(jackpotRewardProvider.notifier).state = reward;
-    }
-  }
-
-  Future<void> resetJackpot() async {
-    final current = await _ensureValue();
-    if (current.jackpotProgress == 0) return;
-    final updated = current.copyWith(jackpotProgress: 0);
-    await _persist(updated);
-    state = AsyncData(updated);
-  }
-
-  Future<void> grantBoost(BoostType type, [int count = 1]) async {
-    if (count <= 0) return;
-    final current = await _ensureValue();
-    final inventory = Map<BoostType, int>.from(current.boostInventory);
-    inventory[type] = (inventory[type] ?? 0) + count;
-    final updated = current.copyWith(boostInventory: inventory);
-    await _persist(updated);
-    state = AsyncData(updated);
-  }
-
-  Future<bool> consumeBoost(BoostType type) async {
-    final current = await _ensureValue();
-    final inventory = Map<BoostType, int>.from(current.boostInventory);
-    final available = inventory[type] ?? 0;
-    if (available <= 0) {
-      return false;
-    }
-    inventory[type] = available - 1;
-    if (inventory[type]! <= 0) {
-      inventory.remove(type);
-    }
-    final updated = current.copyWith(boostInventory: inventory);
-    await _persist(updated);
-    state = AsyncData(updated);
-    return true;
-  }
-
-  Future<bool> purchaseBoost(BoostType type, {int? priceOverride}) async {
-    final int price = priceOverride ?? boostStorePrice(type);
-    if (price <= 0) {
-      return false;
-    }
-    final current = await _ensureValue();
-    if (current.chips < price) {
-      return false;
-    }
-
-    final updatedInventory = Map<BoostType, int>.from(current.boostInventory);
-    updatedInventory[type] = (updatedInventory[type] ?? 0) + 1;
-    final updated = current.copyWith(
-      chips: current.chips - price,
-      boostInventory: updatedInventory,
-    );
-    await _persist(updated);
-    state = AsyncData(updated);
-    return true;
-  }
-
   Future<void> markQuestionUsed(String questionId) async {
     await markWordCompleted(questionId);
   }
@@ -255,7 +129,52 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
       return;
     }
     final updatedUsed = Set<String>.from(current.completedWordIds)..add(wordId);
-    final updated = current.copyWith(completedWordIds: updatedUsed);
+    final updatedCooked = Set<String>.from(current.cookedRecipeIds)..add(wordId);
+    final updated = current.copyWith(
+      completedWordIds: updatedUsed,
+      cookedRecipeIds: updatedCooked,
+    );
+    await _persist(updated);
+    state = AsyncData(updated);
+  }
+
+  Future<void> unlockRecipe(String recipeId) async {
+    final current = await _ensureValue();
+    if (current.ownedRecipeIds.contains(recipeId)) {
+      return;
+    }
+    final updatedOwned = Set<String>.from(current.ownedRecipeIds)..add(recipeId);
+    final updated = current.copyWith(ownedRecipeIds: updatedOwned);
+    await _persist(updated);
+    state = AsyncData(updated);
+  }
+
+  Future<bool> purchaseRecipe({required String recipeId, required int price}) async {
+    final current = await _ensureValue();
+    final int cost = price.clamp(0, 1 << 31).toInt();
+    if (current.ownedRecipeIds.contains(recipeId)) {
+      return true;
+    }
+    if (cost > current.chips) {
+      return false;
+    }
+    final updatedOwned = Set<String>.from(current.ownedRecipeIds)..add(recipeId);
+    final updated = current.copyWith(
+      chips: current.chips - cost,
+      ownedRecipeIds: updatedOwned,
+    );
+    await _persist(updated);
+    state = AsyncData(updated);
+    return true;
+  }
+
+  Future<void> markRecipeCooked(String recipeId) async {
+    final current = await _ensureValue();
+    if (current.cookedRecipeIds.contains(recipeId)) {
+      return;
+    }
+    final updatedCooked = Set<String>.from(current.cookedRecipeIds)..add(recipeId);
+    final updated = current.copyWith(cookedRecipeIds: updatedCooked);
     await _persist(updated);
     state = AsyncData(updated);
   }
@@ -267,8 +186,8 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
       completedWordIds: <String>{},
       currentBet: _kDefaultBet,
       streak: 0,
-      jackpotProgress: 0,
-      boostInventory: <BoostType, int>{},
+      ownedRecipeIds: <String>{},
+      cookedRecipeIds: <String>{},
     );
     await _persist(reset);
     state = AsyncData(reset);
@@ -289,17 +208,16 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
         <String>[];
     final currentBet = prefs.getInt(_betKey()) ?? _kDefaultBet;
     final streak = prefs.getInt(_streakKey()) ?? 0;
-    final jackpot = prefs.getInt(_jackpotKey()) ?? 0;
-    final boostsRaw = prefs.getString(_boostsKey());
-    final boostInventory = decodeBoostInventory(boostsRaw);
+    final ownedRecipes = prefs.getStringList(_ownedRecipesKey()) ?? <String>[];
+    final cookedRecipes = prefs.getStringList(_cookedRecipesKey()) ?? used;
     final progress = PlayerProgress(
       xp: xp,
       chips: chips,
       completedWordIds: used.toSet(),
       currentBet: currentBet,
       streak: streak,
-      jackpotProgress: jackpot.clamp(0, _kJackpotMax).toInt(),
-      boostInventory: boostInventory,
+      ownedRecipeIds: ownedRecipes.toSet(),
+      cookedRecipeIds: cookedRecipes.toSet(),
     );
     state = AsyncData(progress);
     return progress;
@@ -311,14 +229,22 @@ class PlayerProgressNotifier extends AsyncNotifier<PlayerProgress> {
     await prefs.setInt(_chipsKey(), progress.chips);
     await prefs.setInt(_betKey(), progress.currentBet);
     await prefs.setInt(_streakKey(), progress.streak);
-    await prefs.setInt(_jackpotKey(), progress.jackpotProgress);
-    await prefs.setString(_boostsKey(), encodeBoostInventory(progress.boostInventory));
     await prefs.setStringList(
       _usedWordsKey(),
       progress.completedWordIds.toList(),
     );
+    await prefs.setStringList(
+      _ownedRecipesKey(),
+      progress.ownedRecipeIds.toList(),
+    );
+    await prefs.setStringList(
+      _cookedRecipesKey(),
+      progress.cookedRecipeIds.toList(),
+    );
     await prefs.remove(_legacyUsedQuestionsKey());
     await prefs.remove(_legacyCoinsKey());
+    await prefs.remove(composeProfileKey(jackpotKeyBase, _profileId));
+    await prefs.remove(composeProfileKey(boostsKeyBase, _profileId));
   }
 
   void _maybeEmitLevelUp(PlayerLevel previous, PlayerLevel current) {

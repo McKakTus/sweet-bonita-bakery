@@ -6,37 +6,39 @@ import 'screens/create_account_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/spin_screen.dart';
-import 'screens/boost_shop_screen.dart';
 import 'screens/stats_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/recipe_shop_screen.dart';
+import 'screens/onboarding_screen.dart';
+import 'screens/preference_quiz_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: WordsSpinCasinoApp()));
+  runApp(const ProviderScope(child: SweetBonitaBakeryApp()));
 }
 
-class WordsSpinCasinoApp extends StatelessWidget {
-  const WordsSpinCasinoApp({super.key});
+class SweetBonitaBakeryApp extends StatelessWidget {
+  const SweetBonitaBakeryApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xAA1F1039),
+      seedColor: const Color(0xFFF79FBF),
       brightness: Brightness.dark,
     );
 
     return MaterialApp(
-      title: 'Casino Words Spin',
+      title: 'Sweet Bonita Bakery',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        fontFamily: 'Cookies',
+        fontFamily: 'Caroline',
         useMaterial3: true,
         colorScheme: colorScheme,
-        scaffoldBackgroundColor: const Color(0xFF111111),
+        scaffoldBackgroundColor: const Color(0xFF1A1222),
         textTheme: const TextTheme(
-          displaySmall: TextStyle(fontFamily: 'Cookies', letterSpacing: 1.1),
-          headlineSmall: TextStyle(fontFamily: 'Cookies', letterSpacing: 1.05),
+          displaySmall: TextStyle(fontFamily: 'Caroline', letterSpacing: 1.1),
+          headlineSmall: TextStyle(fontFamily: 'Caroline', letterSpacing: 1.05),
         ),
         appBarTheme: AppBarTheme(
           backgroundColor: colorScheme.surface,
@@ -45,7 +47,7 @@ class WordsSpinCasinoApp extends StatelessWidget {
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: const Color(0x1AFFFFFF),
+          fillColor: const Color(0x33FFFFFF),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: colorScheme.primary.withAlpha(102)),
@@ -55,6 +57,8 @@ class WordsSpinCasinoApp extends StatelessWidget {
       initialRoute: SplashScreen.routeName,
       routes: {
         SplashScreen.routeName: (_) => const SplashScreen(),
+        OnboardingScreen.routeName: (_) => const OnboardingScreen(),
+        PreferenceQuizScreen.routeName: (_) => const PreferenceQuizScreen(),
         CreateAccountScreen.routeName: (_) => const CreateAccountScreen(),
         LoginScreen.routeName: (_) => const LoginScreen(),
         HomeScreen.routeName: (_) => const HomeScreen(),
@@ -62,7 +66,7 @@ class WordsSpinCasinoApp extends StatelessWidget {
         StatsScreen.routeName: (_) => const StatsScreen(),
         SettingsScreen.routeName: (_) => const SettingsScreen(),
         ProfileScreen.routeName: (context) => const ProfileScreen(),
-        BoostShopScreen.routeName: (_) => const BoostShopScreen(),
+        RecipeShopScreen.routeName: (_) => const RecipeShopScreen(),
       },
     );
   }

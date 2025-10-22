@@ -1,10 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 
 enum PlayerLevel { beginner, learner, intermediate, advanced, pro }
-
-enum BoostType { reSpin, revealLetter, swapTiles, timeFreeze, streakShield }
 
 class PlayerProgress {
   const PlayerProgress({
@@ -13,8 +9,8 @@ class PlayerProgress {
     required this.completedWordIds,
     required this.currentBet,
     required this.streak,
-    required this.jackpotProgress,
-    required this.boostInventory,
+    required this.ownedRecipeIds,
+    required this.cookedRecipeIds,
   });
 
   final int xp;
@@ -22,8 +18,8 @@ class PlayerProgress {
   final Set<String> completedWordIds;
   final int currentBet;
   final int streak;
-  final int jackpotProgress; // 0-100 inclusive
-  final Map<BoostType, int> boostInventory;
+  final Set<String> ownedRecipeIds;
+  final Set<String> cookedRecipeIds;
 
   /// Backwards-compatibility getter while legacy quiz code is still in place.
   Set<String> get usedQuestionIds => completedWordIds;
@@ -62,8 +58,8 @@ class PlayerProgress {
     Set<String>? usedQuestionIds,
     int? currentBet,
     int? streak,
-    int? jackpotProgress,
-    Map<BoostType, int>? boostInventory,
+    Set<String>? ownedRecipeIds,
+    Set<String>? cookedRecipeIds,
   }) {
     return PlayerProgress(
       xp: xp ?? this.xp,
@@ -72,8 +68,8 @@ class PlayerProgress {
           completedWordIds ?? usedQuestionIds ?? this.completedWordIds,
       currentBet: currentBet ?? this.currentBet,
       streak: streak ?? this.streak,
-      jackpotProgress: jackpotProgress ?? this.jackpotProgress,
-      boostInventory: boostInventory ?? this.boostInventory,
+      ownedRecipeIds: ownedRecipeIds ?? this.ownedRecipeIds,
+      cookedRecipeIds: cookedRecipeIds ?? this.cookedRecipeIds,
     );
   }
 
@@ -85,9 +81,9 @@ class PlayerProgress {
         other.chips == chips &&
         other.currentBet == currentBet &&
         other.streak == streak &&
-        other.jackpotProgress == jackpotProgress &&
-        mapEquals(other.boostInventory, boostInventory) &&
-        setEquals(other.completedWordIds, completedWordIds);
+        setEquals(other.completedWordIds, completedWordIds) &&
+        setEquals(other.ownedRecipeIds, ownedRecipeIds) &&
+        setEquals(other.cookedRecipeIds, cookedRecipeIds);
   }
 
   @override
@@ -96,42 +92,8 @@ class PlayerProgress {
         chips,
         currentBet,
         streak,
-        jackpotProgress,
-        Object.hashAll(
-          boostInventory.entries
-              .map((entry) => Object.hash(entry.key, entry.value)),
-        ),
         Object.hashAll(completedWordIds),
+        Object.hashAll(ownedRecipeIds),
+        Object.hashAll(cookedRecipeIds),
       );
-}
-
-Map<BoostType, int> decodeBoostInventory(String? serialized) {
-  if (serialized == null || serialized.isEmpty) {
-    return <BoostType, int>{};
-  }
-  try {
-    final dynamic decoded = jsonDecode(serialized);
-    if (decoded is! Map<String, dynamic>) {
-      return <BoostType, int>{};
-    }
-    final result = <BoostType, int>{};
-    decoded.forEach((key, value) {
-      final boost = BoostType.values.firstWhere(
-        (type) => type.name == key,
-        orElse: () => BoostType.reSpin,
-      );
-      final count = value is int ? value : int.tryParse(value.toString()) ?? 0;
-      if (count > 0) {
-        result[boost] = count;
-      }
-    });
-    return result;
-  } catch (_) {
-    return <BoostType, int>{};
-  }
-}
-
-String encodeBoostInventory(Map<BoostType, int> inventory) {
-  final mapped = inventory.map((key, value) => MapEntry(key.name, value));
-  return jsonEncode(mapped);
 }

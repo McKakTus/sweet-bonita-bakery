@@ -1,11 +1,10 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../helpers/image_paths.dart';
 import '../providers/player_progress_provider.dart';
 import '../providers/storage_providers.dart';
+import '../widgets/snackbar.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stroke_text.dart';
 
@@ -25,7 +24,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
   bool _isLoading = false;
-  bool _isSaving = false;
 
   @override
   void initState() {
@@ -53,9 +51,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (profile == null) {
       if (!mounted) return;
       setState(() => _isLoading = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('No profile found for "$name".')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        buildAppSnackBar(
+          'No baker found for "$name".',
+          icon: Icons.error_outline_rounded,
+          accentColor: const Color(0xFFFF6E6E),
+        ),
+      );
       return;
     }
 
@@ -102,7 +104,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         const SizedBox(height: 12),
                         const Text(
-                          'Enter the display name you used\n when creating your profile',
+                          'Enter the baker name you used\n when setting up your kitchen',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Colors.white70, fontSize: 16),
                         ),
@@ -122,7 +124,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   fontSize: 20,
                                 ),
                                 decoration: InputDecoration(
-                                  labelText: 'Display name',
+                                  labelText: 'Baker name',
                                   labelStyle: const TextStyle(
                                     color: Color(0xFFFFFFFF),
                                     fontSize: 18,
@@ -160,15 +162,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     borderRadius: BorderRadius.circular(
                                       36,
                                     ),
-                                    borderSide: BorderSide(
-                                      color: Color(0xFFD8D5EA),
-                                    ),
+                                  borderSide: BorderSide(
+                                    color: Color(0xFFD8D5EA),
                                   ),
                                 ),
-                                validator: (value) {
-                                  if (value == null ||
-                                      value.trim().isEmpty) {
-                                    return 'Please enter your profile name.';
+                              ),
+                              validator: (value) {
+                                if (value == null ||
+                                    value.trim().isEmpty) {
+                                    return 'Please enter your baker name.';
                                   }
                                   return null;
                                 },
@@ -176,10 +178,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               const SizedBox(height: 24),
 
                               PrimaryButton(
-                                label: 'Log In',
+                                label: 'Enter bakery',
                                 onPressed: _login,
-                                busy: _isSaving,
-                                enabled: !_isSaving,
+                                busy: _isLoading,
+                                enabled: !_isLoading,
                               ),
                             ],
                           ),
@@ -195,7 +197,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       CreateAccountScreen.routeName,
                                     ),
                           child: const Text(
-                            'Need a new profile? Create one',
+                            'Need a new baker profile? Create one',
                             style: TextStyle(color: Colors.white70),
                           ),
                         ),

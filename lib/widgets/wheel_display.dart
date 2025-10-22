@@ -76,7 +76,7 @@ class WheelDisplay extends StatelessWidget {
                 width: size * 0.24,
                 height: size * 0.24,
                 alignment: Alignment.center,
-                color: Colors.transparent, // полностью прозрачная, но кликабельная область
+                color: Colors.transparent, 
               ),
             ),
           ),

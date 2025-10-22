@@ -130,7 +130,7 @@ class ProfileHeader extends StatelessWidget {
                                 style: const TextStyle(
                                   color: Color(0xFFFFFFFF),
                                   fontSize: 12,
-                                  fontFamily: 'Cookies',
+                                  fontFamily: 'Caroline',
                                 ),
                               ),
                               Text(
@@ -138,7 +138,7 @@ class ProfileHeader extends StatelessWidget {
                                 style: const TextStyle(
                                   color: Color(0xCC232522),
                                   fontSize: 12,
-                                  fontFamily: 'Cookies',
+                                  fontFamily: 'Caroline',
                                 ),
                               ),
                             ],
@@ -177,7 +177,7 @@ class ProfileHeader extends StatelessWidget {
                   progress.chips.toString(),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontFamily: 'Cookies',
+                    fontFamily: 'Caroline',
                     fontSize: 18,
                   ),
                 ),

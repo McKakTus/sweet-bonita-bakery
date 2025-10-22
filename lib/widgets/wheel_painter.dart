@@ -92,7 +92,7 @@ class WheelPainter extends CustomPainter {
         style: const TextStyle(
           color: Color(0xFFFFFFFF),
           fontSize: 24,
-          fontFamily: 'Cookies',
+          fontFamily: 'Caroline',
         ),
       ),
       textAlign: TextAlign.center,

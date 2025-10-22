@@ -35,7 +35,7 @@ class StrokeText extends StatelessWidget {
     final TextStyle baseStyle = TextStyle(
       inherit: false,
       fontSize: fontSize,
-      fontFamily: 'Cookies',
+      fontFamily: 'Caroline',
       height: height,
       decoration: TextDecoration.none,
     );

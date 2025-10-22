@@ -1,16 +1,25 @@
-# casinowordsspin
+# Sweet Bonita Bakery
 
-A new Flutter project.
+Sweet Bonita Bakery is a spin-to-cook adventure where every whirl of the wheel unlocks a new recipe to collect, bake, and master. Grow your pantry, shop for rare treats, and track your bakery’s momentum inside the Baker Dashboard.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Recipe Wheel** – spin dynamic categories to discover new pastries and adjust your betting strategy based on difficulty.
+- **Recipe Market** – spend earned coins to unlock premium recipes and expand your cookbook.
+- **Baker Dashboard** – visualize coins, XP, categories, and completion progress with a vibrant pastry-themed overview.
+- **Multi-profile support** – create and manage individual baker profiles with custom avatars.
 
-A few resources to get you started if this is your first Flutter project:
+## Tech Stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter with Material 3 styling
+- Riverpod for application state
+- Shared Preferences for local progress persistence
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Development
+
+```bash
+flutter pub get
+flutter run
+```
+
+The project targets iOS and Android. All assets are bundled offline—no network access is required during gameplay.

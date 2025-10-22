@@ -68,9 +68,15 @@ class SettingsScreen extends ConsumerWidget {
                               shadowBlurRadius: 4,
                               shadowOffset: Offset(0, 3),
                             ),
-                            const SizedBox(height: 40),
+                            const SizedBox(height: 16),
+                            const Text(
+                              'Tune your bakery profile, adjust your preferences, and review the fine print.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: Colors.white60, fontSize: 16),
+                            ),
+                            const SizedBox(height: 36),
                             MenuButton(
-                              text: 'Profile',
+                              text: 'View Profile',
                               onPressed: () => Navigator.of(
                                 context,
                               ).pushNamed(ProfileScreen.routeName),

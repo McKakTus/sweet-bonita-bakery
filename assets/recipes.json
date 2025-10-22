@@ -1,0 +1,1719 @@
+[
+  {
+    "id": "r1",
+    "name": "Sunrise Berry Muffins",
+    "category": "Breakfast",
+    "description": "Sunrise Berry Muffins celebrating juicy blueberries in every bite.",
+    "ingredients": [
+      "2 cups all-purpose flour",
+      "1/2 cup sugar",
+      "2 tsp baking powder",
+      "1/2 tsp baking soda",
+      "2 large eggs",
+      "1 cup juicy blueberries",
+      "1/2 cup melted butter"
+    ],
+    "steps": [
+      "Preheat oven to 180\u00b0C and line a muffin tin.",
+      "Whisk dry ingredients together in a large bowl.",
+      "Fold in eggs, butter, and the featured mix-ins until just combined.",
+      "Divide batter into tins and bake 18-20 minutes until golden.",
+      "Cool on a rack and drizzle with optional glaze."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r2",
+    "name": "Honey Oat Scones",
+    "category": "Breakfast",
+    "description": "Honey Oat Scones celebrating warm honey and oats in every bite.",
+    "ingredients": [
+      "2 cups all-purpose flour",
+      "1/2 cup sugar",
+      "2 tsp baking powder",
+      "1/2 tsp baking soda",
+      "2 large eggs",
+      "1 cup warm honey and oats",
+      "1/2 cup melted butter"
+    ],
+    "steps": [
+      "Preheat oven to 180\u00b0C and line a muffin tin.",
+      "Whisk dry ingredients together in a large bowl.",
+      "Fold in eggs, butter, and the featured mix-ins until just combined.",
+      "Divide batter into tins and bake 18-20 minutes until golden.",
+      "Cool on a rack and drizzle with optional glaze."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r3",
+    "name": "Cinnamon Swirl Coffee Cake",
+    "category": "Cakes",
+    "description": "Cinnamon Swirl Coffee Cake celebrating cinnamon ribbon in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup cinnamon ribbon",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the cinnamon ribbon and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "medium",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r4",
+    "name": "Lemon Poppy Seed Loaf",
+    "category": "Bread",
+    "description": "Lemon Poppy Seed Loaf celebrating lemon zest and poppy seeds in every bite.",
+    "ingredients": [
+      "4 cups bread flour",
+      "1 tbsp sugar",
+      "2 tsp instant yeast",
+      "2 tsp salt",
+      "1 1/2 cups lemon zest and poppy seeds",
+      "2 tbsp olive oil",
+      "1 1/2 cups warm water"
+    ],
+    "steps": [
+      "Mix flour, yeast, sugar, and salt in a bowl.",
+      "Stir in water and oil, kneading until smooth.",
+      "Let rise until doubled, about 1 hour.",
+      "Shape dough with lemon zest and poppy seeds folded in or on top.",
+      "Bake at 200\u00b0C until crusty and golden."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "medium",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r5",
+    "name": "Classic Chocolate Chip Cookies",
+    "category": "Cookies",
+    "description": "Classic Chocolate Chip Cookies celebrating dark chocolate chunks in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups dark chocolate chunks",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in dark chocolate chunks mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r6",
+    "name": "Salted Caramel Brownies",
+    "category": "Bars",
+    "description": "Salted Caramel Brownies celebrating salted caramel swirls in every bite.",
+    "ingredients": [
+      "2 cups crushed biscuits or oats",
+      "1/2 cup melted butter",
+      "1/2 cup brown sugar",
+      "1 1/2 cups salted caramel swirls",
+      "2 eggs",
+      "1 tsp vanilla extract"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and line a baking pan.",
+      "Press crust mixture into pan and par-bake 8 minutes.",
+      "Whisk filling ingredients with salted caramel swirls and pour over crust.",
+      "Bake 22-25 minutes until set and cool completely before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "medium",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r7",
+    "name": "Garlic Herb Focaccia",
+    "category": "Savory",
+    "description": "Garlic Herb Focaccia celebrating roasted garlic and herbs in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups roasted garlic and herbs",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and roasted garlic and herbs to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "medium",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r8",
+    "name": "Sweet Cornbread Muffins",
+    "category": "Savory",
+    "description": "Sweet Cornbread Muffins celebrating sweet corn kernels in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups sweet corn kernels",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and sweet corn kernels to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r9",
+    "name": "Vanilla Bean Cupcakes",
+    "category": "Cakes",
+    "description": "Vanilla Bean Cupcakes celebrating vanilla bean specks in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup vanilla bean specks",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the vanilla bean specks and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r10",
+    "name": "Classic Apple Pie",
+    "category": "Seasonal",
+    "description": "Classic Apple Pie celebrating cinnamon apples in every bite.",
+    "ingredients": [
+      "2 cups flour",
+      "1 cup sugar",
+      "2 tsp warming spices",
+      "1 tsp baking powder",
+      "1 1/2 cups cinnamon apples",
+      "1/2 cup butter",
+      "2 eggs"
+    ],
+    "steps": [
+      "Preheat oven and grease chosen pan.",
+      "Combine dry ingredients with spices in a large bowl.",
+      "Fold in wet ingredients and the seasonal highlight: cinnamon apples.",
+      "Bake until a tester comes out clean, about 40 minutes.",
+      "Cool slightly and top with glaze or sugar."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "medium",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r11",
+    "name": "Blueberry Crumble Bars",
+    "category": "Bars",
+    "description": "Blueberry Crumble Bars celebrating blueberry compote in every bite.",
+    "ingredients": [
+      "2 cups crushed biscuits or oats",
+      "1/2 cup melted butter",
+      "1/2 cup brown sugar",
+      "1 1/2 cups blueberry compote",
+      "2 eggs",
+      "1 tsp vanilla extract"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and line a baking pan.",
+      "Press crust mixture into pan and par-bake 8 minutes.",
+      "Whisk filling ingredients with blueberry compote and pour over crust.",
+      "Bake 22-25 minutes until set and cool completely before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r12",
+    "name": "Raspberry Lemon Tartlets",
+    "category": "Tarts",
+    "description": "Raspberry Lemon Tartlets celebrating raspberry lemon curd in every bite.",
+    "ingredients": [
+      "1 1/4 cups flour",
+      "1/3 cup powdered sugar",
+      "1/2 cup cold butter",
+      "1 egg",
+      "1 cup mascarpone or cream",
+      "1 1/2 cups raspberry lemon curd"
+    ],
+    "steps": [
+      "Prepare tart shell and blind bake until golden.",
+      "Whip filling ingredients until smooth.",
+      "Spoon filling into shell and top with raspberry lemon curd.",
+      "Chill 30 minutes before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "medium",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r13",
+    "name": "Cheddar Herb Biscuits",
+    "category": "Savory",
+    "description": "Cheddar Herb Biscuits celebrating sharp cheddar and chives in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups sharp cheddar and chives",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and sharp cheddar and chives to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r14",
+    "name": "Toasted Coconut Macaroons",
+    "category": "Cookies",
+    "description": "Toasted Coconut Macaroons celebrating toasted coconut in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups toasted coconut",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in toasted coconut mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r15",
+    "name": "Banana Walnut Bread",
+    "category": "Bread",
+    "description": "Banana Walnut Bread celebrating ripe bananas and walnuts in every bite.",
+    "ingredients": [
+      "4 cups bread flour",
+      "1 tbsp sugar",
+      "2 tsp instant yeast",
+      "2 tsp salt",
+      "1 1/2 cups ripe bananas and walnuts",
+      "2 tbsp olive oil",
+      "1 1/2 cups warm water"
+    ],
+    "steps": [
+      "Mix flour, yeast, sugar, and salt in a bowl.",
+      "Stir in water and oil, kneading until smooth.",
+      "Let rise until doubled, about 1 hour.",
+      "Shape dough with ripe bananas and walnuts folded in or on top.",
+      "Bake at 200\u00b0C until crusty and golden."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r16",
+    "name": "Matcha Cream Puffs",
+    "category": "Pastry",
+    "description": "Matcha Cream Puffs celebrating matcha pastry cream in every bite.",
+    "ingredients": [
+      "1 batch puff pastry or choux dough",
+      "1 cup heavy cream",
+      "1/3 cup sugar",
+      "1 cup matcha pastry cream",
+      "1 tsp vanilla extract",
+      "2 tbsp butter"
+    ],
+    "steps": [
+      "Prepare pastry shells and bake until crisp and golden.",
+      "Whisk cream, sugar, and vanilla to soft peaks.",
+      "Fold the matcha pastry cream into the cream filling.",
+      "Pipe filling into cooled shells and finish with glaze or dusting."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "medium",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r17",
+    "name": "Strawberry Shortcake",
+    "category": "Cakes",
+    "description": "Strawberry Shortcake celebrating fresh strawberries in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup fresh strawberries",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the fresh strawberries and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "medium",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r18",
+    "name": "Gluten-Free Lemon Bars",
+    "category": "Bars",
+    "description": "Gluten-Free Lemon Bars celebrating bright lemon custard in every bite.",
+    "ingredients": [
+      "2 cups crushed biscuits or oats",
+      "1/2 cup melted butter",
+      "1/2 cup brown sugar",
+      "1 1/2 cups bright lemon custard",
+      "2 eggs",
+      "1 tsp vanilla extract"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and line a baking pan.",
+      "Press crust mixture into pan and par-bake 8 minutes.",
+      "Whisk filling ingredients with bright lemon custard and pour over crust.",
+      "Bake 22-25 minutes until set and cool completely before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r19",
+    "name": "Pumpkin Spice Loaf",
+    "category": "Seasonal",
+    "description": "Pumpkin Spice Loaf celebrating pumpkin spice puree in every bite.",
+    "ingredients": [
+      "2 cups flour",
+      "1 cup sugar",
+      "2 tsp warming spices",
+      "1 tsp baking powder",
+      "1 1/2 cups pumpkin spice puree",
+      "1/2 cup butter",
+      "2 eggs"
+    ],
+    "steps": [
+      "Preheat oven and grease chosen pan.",
+      "Combine dry ingredients with spices in a large bowl.",
+      "Fold in wet ingredients and the seasonal highlight: pumpkin spice puree.",
+      "Bake until a tester comes out clean, about 40 minutes.",
+      "Cool slightly and top with glaze or sugar."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r20",
+    "name": "Berry Yogurt Breakfast Cake",
+    "category": "Breakfast",
+    "description": "Berry Yogurt Breakfast Cake celebrating mixed berries in every bite.",
+    "ingredients": [
+      "2 cups all-purpose flour",
+      "1/2 cup sugar",
+      "2 tsp baking powder",
+      "1/2 tsp baking soda",
+      "2 large eggs",
+      "1 cup mixed berries",
+      "1/2 cup melted butter"
+    ],
+    "steps": [
+      "Preheat oven to 180\u00b0C and line a muffin tin.",
+      "Whisk dry ingredients together in a large bowl.",
+      "Fold in eggs, butter, and the featured mix-ins until just combined.",
+      "Divide batter into tins and bake 18-20 minutes until golden.",
+      "Cool on a rack and drizzle with optional glaze."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 0,
+    "difficulty": "easy",
+    "unlockedByDefault": true
+  },
+  {
+    "id": "r21",
+    "name": "Pistachio Rose Eclairs",
+    "category": "Pastry",
+    "description": "Pistachio Rose Eclairs celebrating pistachio rose filling in every bite.",
+    "ingredients": [
+      "1 batch puff pastry or choux dough",
+      "1 cup heavy cream",
+      "1/3 cup sugar",
+      "1 cup pistachio rose filling",
+      "1 tsp vanilla extract",
+      "2 tbsp butter"
+    ],
+    "steps": [
+      "Prepare pastry shells and bake until crisp and golden.",
+      "Whisk cream, sugar, and vanilla to soft peaks.",
+      "Fold the pistachio rose filling into the cream filling.",
+      "Pipe filling into cooled shells and finish with glaze or dusting."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r22",
+    "name": "Black Forest Gateau",
+    "category": "Cakes",
+    "description": "Black Forest Gateau celebrating kirsch-soaked cherries in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup kirsch-soaked cherries",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the kirsch-soaked cherries and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r23",
+    "name": "Tiramisu Cheesecake Bars",
+    "category": "Bars",
+    "description": "Tiramisu Cheesecake Bars celebrating espresso mascarpone in every bite.",
+    "ingredients": [
+      "2 cups crushed biscuits or oats",
+      "1/2 cup melted butter",
+      "1/2 cup brown sugar",
+      "1 1/2 cups espresso mascarpone",
+      "2 eggs",
+      "1 tsp vanilla extract"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and line a baking pan.",
+      "Press crust mixture into pan and par-bake 8 minutes.",
+      "Whisk filling ingredients with espresso mascarpone and pour over crust.",
+      "Bake 22-25 minutes until set and cool completely before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r24",
+    "name": "Artisan Sourdough Boule",
+    "category": "Bread",
+    "description": "Artisan Sourdough Boule celebrating active sourdough starter in every bite.",
+    "ingredients": [
+      "4 cups bread flour",
+      "1 tbsp sugar",
+      "2 tsp instant yeast",
+      "2 tsp salt",
+      "1 1/2 cups active sourdough starter",
+      "2 tbsp olive oil",
+      "1 1/2 cups warm water"
+    ],
+    "steps": [
+      "Mix flour, yeast, sugar, and salt in a bowl.",
+      "Stir in water and oil, kneading until smooth.",
+      "Let rise until doubled, about 1 hour.",
+      "Shape dough with active sourdough starter folded in or on top.",
+      "Bake at 200\u00b0C until crusty and golden."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r25",
+    "name": "Almond Croissant Twists",
+    "category": "Pastry",
+    "description": "Almond Croissant Twists celebrating almond frangipane in every bite.",
+    "ingredients": [
+      "1 batch puff pastry or choux dough",
+      "1 cup heavy cream",
+      "1/3 cup sugar",
+      "1 cup almond frangipane",
+      "1 tsp vanilla extract",
+      "2 tbsp butter"
+    ],
+    "steps": [
+      "Prepare pastry shells and bake until crisp and golden.",
+      "Whisk cream, sugar, and vanilla to soft peaks.",
+      "Fold the almond frangipane into the cream filling.",
+      "Pipe filling into cooled shells and finish with glaze or dusting."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r26",
+    "name": "Chocolate Hazelnut Torte",
+    "category": "Cakes",
+    "description": "Chocolate Hazelnut Torte celebrating toasted hazelnut ganache in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup toasted hazelnut ganache",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the toasted hazelnut ganache and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r27",
+    "name": "Gingerbread Spiced Cookies",
+    "category": "Cookies",
+    "description": "Gingerbread Spiced Cookies celebrating ginger spice mix in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups ginger spice mix",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in ginger spice mix mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r28",
+    "name": "Citrus Olive Oil Cake",
+    "category": "Cakes",
+    "description": "Citrus Olive Oil Cake celebrating citrus zest in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup citrus zest",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the citrus zest and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r29",
+    "name": "Cherry Almond Clafoutis",
+    "category": "Seasonal",
+    "description": "Cherry Almond Clafoutis celebrating fresh cherries in every bite.",
+    "ingredients": [
+      "2 cups flour",
+      "1 cup sugar",
+      "2 tsp warming spices",
+      "1 tsp baking powder",
+      "1 1/2 cups fresh cherries",
+      "1/2 cup butter",
+      "2 eggs"
+    ],
+    "steps": [
+      "Preheat oven and grease chosen pan.",
+      "Combine dry ingredients with spices in a large bowl.",
+      "Fold in wet ingredients and the seasonal highlight: fresh cherries.",
+      "Bake until a tester comes out clean, about 40 minutes.",
+      "Cool slightly and top with glaze or sugar."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r30",
+    "name": "Spinach Feta Pinwheels",
+    "category": "Savory",
+    "description": "Spinach Feta Pinwheels celebrating spinach and feta in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups spinach and feta",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and spinach and feta to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r31",
+    "name": "Blue Cheese Walnut Palmiers",
+    "category": "Savory",
+    "description": "Blue Cheese Walnut Palmiers celebrating blue cheese and walnuts in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups blue cheese and walnuts",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and blue cheese and walnuts to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r32",
+    "name": "Triple Chocolate Mousse Cake",
+    "category": "Cakes",
+    "description": "Triple Chocolate Mousse Cake celebrating dark chocolate mousse in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup dark chocolate mousse",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the dark chocolate mousse and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r33",
+    "name": "Cranberry Orange Biscotti",
+    "category": "Cookies",
+    "description": "Cranberry Orange Biscotti celebrating cranberries and orange zest in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups cranberries and orange zest",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in cranberries and orange zest mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r34",
+    "name": "Maple Bacon Donuts",
+    "category": "Breakfast",
+    "description": "Maple Bacon Donuts celebrating maple glazed bacon in every bite.",
+    "ingredients": [
+      "2 cups all-purpose flour",
+      "1/2 cup sugar",
+      "2 tsp baking powder",
+      "1/2 tsp baking soda",
+      "2 large eggs",
+      "1 cup maple glazed bacon",
+      "1/2 cup melted butter"
+    ],
+    "steps": [
+      "Preheat oven to 180\u00b0C and line a muffin tin.",
+      "Whisk dry ingredients together in a large bowl.",
+      "Fold in eggs, butter, and the featured mix-ins until just combined.",
+      "Divide batter into tins and bake 18-20 minutes until golden.",
+      "Cool on a rack and drizzle with optional glaze."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r35",
+    "name": "Roasted Tomato Galette",
+    "category": "Savory",
+    "description": "Roasted Tomato Galette celebrating slow-roasted tomatoes in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups slow-roasted tomatoes",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and slow-roasted tomatoes to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r36",
+    "name": "Lavender Honey Madeleines",
+    "category": "Cookies",
+    "description": "Lavender Honey Madeleines celebrating lavender honey in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups lavender honey",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in lavender honey mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r37",
+    "name": "Caramel Apple Galette",
+    "category": "Seasonal",
+    "description": "Caramel Apple Galette celebrating caramel apples in every bite.",
+    "ingredients": [
+      "2 cups flour",
+      "1 cup sugar",
+      "2 tsp warming spices",
+      "1 tsp baking powder",
+      "1 1/2 cups caramel apples",
+      "1/2 cup butter",
+      "2 eggs"
+    ],
+    "steps": [
+      "Preheat oven and grease chosen pan.",
+      "Combine dry ingredients with spices in a large bowl.",
+      "Fold in wet ingredients and the seasonal highlight: caramel apples.",
+      "Bake until a tester comes out clean, about 40 minutes.",
+      "Cool slightly and top with glaze or sugar."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r38",
+    "name": "Dark Rye Pretzels",
+    "category": "Bread",
+    "description": "Dark Rye Pretzels celebrating dark rye flour in every bite.",
+    "ingredients": [
+      "4 cups bread flour",
+      "1 tbsp sugar",
+      "2 tsp instant yeast",
+      "2 tsp salt",
+      "1 1/2 cups dark rye flour",
+      "2 tbsp olive oil",
+      "1 1/2 cups warm water"
+    ],
+    "steps": [
+      "Mix flour, yeast, sugar, and salt in a bowl.",
+      "Stir in water and oil, kneading until smooth.",
+      "Let rise until doubled, about 1 hour.",
+      "Shape dough with dark rye flour folded in or on top.",
+      "Bake at 200\u00b0C until crusty and golden."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r39",
+    "name": "Espresso Hazelnut Sandwich Cookies",
+    "category": "Cookies",
+    "description": "Espresso Hazelnut Sandwich Cookies celebrating espresso hazelnut cream in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups espresso hazelnut cream",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in espresso hazelnut cream mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r40",
+    "name": "Mango Coconut Panna Cotta Bars",
+    "category": "Bars",
+    "description": "Mango Coconut Panna Cotta Bars celebrating mango coconut puree in every bite.",
+    "ingredients": [
+      "2 cups crushed biscuits or oats",
+      "1/2 cup melted butter",
+      "1/2 cup brown sugar",
+      "1 1/2 cups mango coconut puree",
+      "2 eggs",
+      "1 tsp vanilla extract"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and line a baking pan.",
+      "Press crust mixture into pan and par-bake 8 minutes.",
+      "Whisk filling ingredients with mango coconut puree and pour over crust.",
+      "Bake 22-25 minutes until set and cool completely before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r41",
+    "name": "Lemon Thyme Madeleines",
+    "category": "Cookies",
+    "description": "Lemon Thyme Madeleines celebrating lemon thyme in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups lemon thyme",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in lemon thyme mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 60,
+    "difficulty": "easy",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r42",
+    "name": "Chocolate Espresso Babka",
+    "category": "Bread",
+    "description": "Chocolate Espresso Babka celebrating espresso chocolate swirl in every bite.",
+    "ingredients": [
+      "4 cups bread flour",
+      "1 tbsp sugar",
+      "2 tsp instant yeast",
+      "2 tsp salt",
+      "1 1/2 cups espresso chocolate swirl",
+      "2 tbsp olive oil",
+      "1 1/2 cups warm water"
+    ],
+    "steps": [
+      "Mix flour, yeast, sugar, and salt in a bowl.",
+      "Stir in water and oil, kneading until smooth.",
+      "Let rise until doubled, about 1 hour.",
+      "Shape dough with espresso chocolate swirl folded in or on top.",
+      "Bake at 200\u00b0C until crusty and golden."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r43",
+    "name": "Pear Almond Frangipane Tart",
+    "category": "Tarts",
+    "description": "Pear Almond Frangipane Tart celebrating poached pears in every bite.",
+    "ingredients": [
+      "1 1/4 cups flour",
+      "1/3 cup powdered sugar",
+      "1/2 cup cold butter",
+      "1 egg",
+      "1 cup mascarpone or cream",
+      "1 1/2 cups poached pears"
+    ],
+    "steps": [
+      "Prepare tart shell and blind bake until golden.",
+      "Whip filling ingredients until smooth.",
+      "Spoon filling into shell and top with poached pears.",
+      "Chill 30 minutes before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r44",
+    "name": "Blackberry Ricotta Cheesecake",
+    "category": "Cakes",
+    "description": "Blackberry Ricotta Cheesecake celebrating blackberry ricotta in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup blackberry ricotta",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the blackberry ricotta and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r45",
+    "name": "Chili Cheddar Cornbread Waffles",
+    "category": "Savory",
+    "description": "Chili Cheddar Cornbread Waffles celebrating chili cheddar in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups chili cheddar",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and chili cheddar to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r46",
+    "name": "Pistachio Cardamom Baklava",
+    "category": "Pastry",
+    "description": "Pistachio Cardamom Baklava celebrating pistachio cardamom syrup in every bite.",
+    "ingredients": [
+      "1 batch puff pastry or choux dough",
+      "1 cup heavy cream",
+      "1/3 cup sugar",
+      "1 cup pistachio cardamom syrup",
+      "1 tsp vanilla extract",
+      "2 tbsp butter"
+    ],
+    "steps": [
+      "Prepare pastry shells and bake until crisp and golden.",
+      "Whisk cream, sugar, and vanilla to soft peaks.",
+      "Fold the pistachio cardamom syrup into the cream filling.",
+      "Pipe filling into cooled shells and finish with glaze or dusting."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 150,
+    "difficulty": "expert",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r47",
+    "name": "Blackberry Lavender Ice Cream Sandwiches",
+    "category": "Frozen",
+    "description": "Blackberry Lavender Ice Cream Sandwiches celebrating blackberry lavender swirl in every bite.",
+    "ingredients": [
+      "2 cups heavy cream",
+      "1 cup condensed milk",
+      "1 1/2 cups blackberry lavender swirl",
+      "1 tsp vanilla",
+      "Pinch of salt"
+    ],
+    "steps": [
+      "Whip cream to soft peaks.",
+      "Fold in condensed milk, vanilla, and salt.",
+      "Swirl in blackberry lavender swirl and transfer to a freezer-safe pan.",
+      "Freeze 6 hours then assemble sandwiches or bars."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r48",
+    "name": "Toasted Marshmallow S'mores Bars",
+    "category": "Bars",
+    "description": "Toasted Marshmallow S'mores Bars celebrating toasted marshmallow in every bite.",
+    "ingredients": [
+      "2 cups crushed biscuits or oats",
+      "1/2 cup melted butter",
+      "1/2 cup brown sugar",
+      "1 1/2 cups toasted marshmallow",
+      "2 eggs",
+      "1 tsp vanilla extract"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and line a baking pan.",
+      "Press crust mixture into pan and par-bake 8 minutes.",
+      "Whisk filling ingredients with toasted marshmallow and pour over crust.",
+      "Bake 22-25 minutes until set and cool completely before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r49",
+    "name": "Black Sesame Mochi Buns",
+    "category": "Pastry",
+    "description": "Black Sesame Mochi Buns celebrating black sesame paste in every bite.",
+    "ingredients": [
+      "1 batch puff pastry or choux dough",
+      "1 cup heavy cream",
+      "1/3 cup sugar",
+      "1 cup black sesame paste",
+      "1 tsp vanilla extract",
+      "2 tbsp butter"
+    ],
+    "steps": [
+      "Prepare pastry shells and bake until crisp and golden.",
+      "Whisk cream, sugar, and vanilla to soft peaks.",
+      "Fold the black sesame paste into the cream filling.",
+      "Pipe filling into cooled shells and finish with glaze or dusting."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r50",
+    "name": "Fig Goat Cheese Flatbread",
+    "category": "Savory",
+    "description": "Fig Goat Cheese Flatbread celebrating fig jam and goat cheese in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups fig jam and goat cheese",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and fig jam and goat cheese to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r51",
+    "name": "Vanilla Bean Creme Brulee Tart",
+    "category": "Tarts",
+    "description": "Vanilla Bean Creme Brulee Tart celebrating vanilla bean custard in every bite.",
+    "ingredients": [
+      "1 1/4 cups flour",
+      "1/3 cup powdered sugar",
+      "1/2 cup cold butter",
+      "1 egg",
+      "1 cup mascarpone or cream",
+      "1 1/2 cups vanilla bean custard"
+    ],
+    "steps": [
+      "Prepare tart shell and blind bake until golden.",
+      "Whip filling ingredients until smooth.",
+      "Spoon filling into shell and top with vanilla bean custard.",
+      "Chill 30 minutes before slicing."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r52",
+    "name": "Hazelnut Praline Paris-Brest",
+    "category": "Pastry",
+    "description": "Hazelnut Praline Paris-Brest celebrating hazelnut praline cream in every bite.",
+    "ingredients": [
+      "1 batch puff pastry or choux dough",
+      "1 cup heavy cream",
+      "1/3 cup sugar",
+      "1 cup hazelnut praline cream",
+      "1 tsp vanilla extract",
+      "2 tbsp butter"
+    ],
+    "steps": [
+      "Prepare pastry shells and bake until crisp and golden.",
+      "Whisk cream, sugar, and vanilla to soft peaks.",
+      "Fold the hazelnut praline cream into the cream filling.",
+      "Pipe filling into cooled shells and finish with glaze or dusting."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 150,
+    "difficulty": "expert",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r53",
+    "name": "Mulled Wine Chocolate Cake",
+    "category": "Seasonal",
+    "description": "Mulled Wine Chocolate Cake celebrating mulled wine reduction in every bite.",
+    "ingredients": [
+      "2 cups flour",
+      "1 cup sugar",
+      "2 tsp warming spices",
+      "1 tsp baking powder",
+      "1 1/2 cups mulled wine reduction",
+      "1/2 cup butter",
+      "2 eggs"
+    ],
+    "steps": [
+      "Preheat oven and grease chosen pan.",
+      "Combine dry ingredients with spices in a large bowl.",
+      "Fold in wet ingredients and the seasonal highlight: mulled wine reduction.",
+      "Bake until a tester comes out clean, about 40 minutes.",
+      "Cool slightly and top with glaze or sugar."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 150,
+    "difficulty": "expert",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r54",
+    "name": "Coconut Lime Snowballs",
+    "category": "Cookies",
+    "description": "Coconut Lime Snowballs celebrating coconut lime in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups coconut lime",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in coconut lime mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 60,
+    "difficulty": "easy",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r55",
+    "name": "Smoked Gouda Pretzel Bites",
+    "category": "Savory",
+    "description": "Smoked Gouda Pretzel Bites celebrating smoked gouda in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups smoked gouda",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and smoked gouda to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r56",
+    "name": "Vanilla Chai Loaf Cake",
+    "category": "Cakes",
+    "description": "Vanilla Chai Loaf Cake celebrating chai spice in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup chai spice",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the chai spice and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r57",
+    "name": "Caramelized Onion Tart Tatin",
+    "category": "Savory",
+    "description": "Caramelized Onion Tart Tatin celebrating caramelized onions in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups caramelized onions",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and caramelized onions to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r58",
+    "name": "Honey Pistachio Baklava Cheesecake",
+    "category": "Cakes",
+    "description": "Honey Pistachio Baklava Cheesecake celebrating pistachio baklava shards in every bite.",
+    "ingredients": [
+      "2 1/4 cups cake flour",
+      "1 1/2 cups sugar",
+      "3 large eggs",
+      "1 cup buttermilk",
+      "1/2 cup butter",
+      "1 cup pistachio baklava shards",
+      "1 tsp baking powder"
+    ],
+    "steps": [
+      "Preheat oven to 175\u00b0C and prep cake pans.",
+      "Cream butter and sugar, then beat in eggs.",
+      "Alternate adding dry ingredients and buttermilk until smooth.",
+      "Fold in the pistachio baklava shards and pour into pans.",
+      "Bake 25-30 minutes, cool, and frost as desired."
+    ],
+    "image": "assets/images/backgrounds/character_4.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 150,
+    "difficulty": "expert",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r59",
+    "name": "Blueberry Basil Frozen Yogurt",
+    "category": "Frozen",
+    "description": "Blueberry Basil Frozen Yogurt celebrating blueberry basil in every bite.",
+    "ingredients": [
+      "2 cups heavy cream",
+      "1 cup condensed milk",
+      "1 1/2 cups blueberry basil",
+      "1 tsp vanilla",
+      "Pinch of salt"
+    ],
+    "steps": [
+      "Whip cream to soft peaks.",
+      "Fold in condensed milk, vanilla, and salt.",
+      "Swirl in blueberry basil and transfer to a freezer-safe pan.",
+      "Freeze 6 hours then assemble sandwiches or bars."
+    ],
+    "image": "assets/images/backgrounds/character_5.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r60",
+    "name": "Chocolate Cherry Rugelach",
+    "category": "Pastry",
+    "description": "Chocolate Cherry Rugelach celebrating chocolate cherry jam in every bite.",
+    "ingredients": [
+      "1 batch puff pastry or choux dough",
+      "1 cup heavy cream",
+      "1/3 cup sugar",
+      "1 cup chocolate cherry jam",
+      "1 tsp vanilla extract",
+      "2 tbsp butter"
+    ],
+    "steps": [
+      "Prepare pastry shells and bake until crisp and golden.",
+      "Whisk cream, sugar, and vanilla to soft peaks.",
+      "Fold the chocolate cherry jam into the cream filling.",
+      "Pipe filling into cooled shells and finish with glaze or dusting."
+    ],
+    "image": "assets/images/backgrounds/character_6.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r61",
+    "name": "Rosemary Sea Salt Focaccia",
+    "category": "Savory",
+    "description": "Rosemary Sea Salt Focaccia celebrating rosemary sea salt in every bite.",
+    "ingredients": [
+      "2 1/2 cups flour",
+      "1 tbsp sugar",
+      "1 tbsp baking powder",
+      "1 tsp salt",
+      "1 1/2 cups rosemary sea salt",
+      "1/2 cup cold butter",
+      "1 cup milk"
+    ],
+    "steps": [
+      "Preheat oven to 200\u00b0C and prepare baking sheet.",
+      "Cut butter into dry ingredients until crumbly.",
+      "Stir in milk and rosemary sea salt to form dough.",
+      "Shape or roll as desired and bake 15-18 minutes until browned.",
+      "Brush with herb butter and serve warm."
+    ],
+    "image": "assets/images/backgrounds/character_1.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 120,
+    "difficulty": "hard",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r62",
+    "name": "Chai Spiced Crinkle Cookies",
+    "category": "Cookies",
+    "description": "Chai Spiced Crinkle Cookies celebrating chai spice in every bite.",
+    "ingredients": [
+      "2 1/4 cups flour",
+      "3/4 cup sugar",
+      "3/4 cup brown sugar",
+      "1 cup butter",
+      "1 tsp baking soda",
+      "1 1/2 cups chai spice",
+      "2 eggs"
+    ],
+    "steps": [
+      "Cream butter and sugars until fluffy.",
+      "Beat in eggs and vanilla, then stir in dry ingredients.",
+      "Fold in chai spice mix-ins.",
+      "Scoop onto trays and bake 10-12 minutes until edges set."
+    ],
+    "image": "assets/images/backgrounds/character_2.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  },
+  {
+    "id": "r63",
+    "name": "Peach Basil Upside-Down Cake",
+    "category": "Seasonal",
+    "description": "Peach Basil Upside-Down Cake celebrating peach basil in every bite.",
+    "ingredients": [
+      "2 cups flour",
+      "1 cup sugar",
+      "2 tsp warming spices",
+      "1 tsp baking powder",
+      "1 1/2 cups peach basil",
+      "1/2 cup butter",
+      "2 eggs"
+    ],
+    "steps": [
+      "Preheat oven and grease chosen pan.",
+      "Combine dry ingredients with spices in a large bowl.",
+      "Fold in wet ingredients and the seasonal highlight: peach basil.",
+      "Bake until a tester comes out clean, about 40 minutes.",
+      "Cool slightly and top with glaze or sugar."
+    ],
+    "image": "assets/images/backgrounds/character_3.jpg",
+    "rewardCoins": 0,
+    "rewardXp": 0,
+    "price": 90,
+    "difficulty": "medium",
+    "unlockedByDefault": false
+  }
+]

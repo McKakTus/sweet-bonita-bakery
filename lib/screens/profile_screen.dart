@@ -6,6 +6,7 @@ import '../providers/storage_providers.dart';
 import '../providers/player_progress_provider.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stroke_text.dart';
+import '../widgets/snackbar.dart';
 
 import 'create_account_screen.dart';
 import 'login_screen.dart';
@@ -65,8 +66,10 @@ class _ProfileScreenState extends ConsumerState<_ProfileScreenBody> {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Name "$trimmedName" already taken. Pick another.'),
+          buildAppSnackBar(
+            'Baker name "$trimmedName" is already taken. Pick another.',
+            icon: Icons.error_outline_rounded,
+            accentColor: const Color(0xFFFF6E6E),
           ),
         );
       }
@@ -85,6 +88,13 @@ class _ProfileScreenState extends ConsumerState<_ProfileScreenBody> {
 
     if (!mounted) return;
     setState(() => _isSaving = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      buildAppSnackBar(
+        'Profile updated! Fresh apron, fresh vibes.',
+        icon: Icons.check_circle_outline_rounded,
+        accentColor: const Color(0xFF00F5A0),
+      ),
+    );
     Navigator.of(context).pop();
   }
 
@@ -136,7 +146,7 @@ class _ProfileScreenState extends ConsumerState<_ProfileScreenBody> {
                           child: Column(
                             children: [
                               const StrokeText(
-                                text: 'PROFILE',
+                                text: 'BAKER PROFILE',
                                 fontSize: 48,
                                 strokeColor: Color(0xFFD8D5EA),
                                 fillColor: Colors.white,
@@ -146,7 +156,7 @@ class _ProfileScreenState extends ConsumerState<_ProfileScreenBody> {
                               ),
                               const SizedBox(height: 18),
                               const Text(
-                                'Update your avatar and display name.',
+                                'Refresh your baker persona or switch up your avatar.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: Colors.white54,
@@ -183,7 +193,7 @@ class _ProfileScreenState extends ConsumerState<_ProfileScreenBody> {
                                         fontSize: 20,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: 'Display name',
+                                        labelText: 'Baker name',
                                         labelStyle: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 18,
@@ -191,7 +201,7 @@ class _ProfileScreenState extends ConsumerState<_ProfileScreenBody> {
                                         floatingLabelStyle: const TextStyle(
                                           color: Colors.white,
                                         ),
-                                        hintText: 'e.g. Jony',
+                                        hintText: 'e.g. Pastry Muse',
                                         hintStyle: const TextStyle(
                                           color: Colors.white54,
                                         ),
@@ -229,7 +239,7 @@ class _ProfileScreenState extends ConsumerState<_ProfileScreenBody> {
                                       ),
                                       validator: (value) {
                                         if (value == null || value.trim().isEmpty) {
-                                          return 'Please enter your name';
+                                          return 'Please enter your baker name';
                                         }
                                         return null;
                                       },
@@ -268,7 +278,7 @@ class _ProfileScreenState extends ConsumerState<_ProfileScreenBody> {
                                     ),
                                     const SizedBox(height: 16),
                                     PrimaryButton(
-                                      label: 'Delete profile',
+                                      label: 'Delete baker profile',
                                       onPressed: _isSaving
                                           ? null
                                           : () {
@@ -332,11 +342,11 @@ Future<void> _confirmDeleteAccount(BuildContext context, WidgetRef ref) async {
             borderRadius: BorderRadius.circular(20),
           ),
           title: const Text(
-            'Delete profile?',
+            'Delete baker profile?',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
           ),
           content: const Text(
-            'This will erase your name, avatar, and all progress. Continue?',
+            'This will erase your baker name, avatar, and all progress. Continue?',
             style: TextStyle(color: Colors.white70),
           ),
           actions: [
@@ -364,7 +374,11 @@ Future<void> _confirmDeleteAccount(BuildContext context, WidgetRef ref) async {
   if (profile == null) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No active profile to delete.')),
+        buildAppSnackBar(
+          'No active baker profile to delete.',
+          icon: Icons.info_outline_rounded,
+          accentColor: const Color(0xFFFFAF28),
+        ),
       );
     }
     return;
@@ -394,11 +408,11 @@ Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
             borderRadius: BorderRadius.circular(20),
           ),
           title: const Text(
-            'Log out?',
+            'Close bakery for now?',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
           ),
           content: const Text(
-            'You will return to the onboarding screen and can sign in again later.',
+            'You will return to the welcome screen and can reopen the bakery anytime.',
             style: TextStyle(color: Colors.white70),
           ),
           actions: [
@@ -412,7 +426,7 @@ Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
                 foregroundColor: Colors.black,
               ),
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Log Out'),
+              child: const Text('Confirm'),
             ),
           ],
         ),

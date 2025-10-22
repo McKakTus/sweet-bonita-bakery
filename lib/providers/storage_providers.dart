@@ -49,6 +49,9 @@ const _kProfileListKey = 'profileIds';
 const _kProfileNamePrefix = 'profile_name_';
 const _kProfileAvatarPrefix = 'profile_avatar_';
 const _kActiveProfileKey = 'active_profile';
+const onboardingCompletedKey = 'onboarding_completed';
+const preferenceSurveyCompletedKey = 'preference_survey_completed';
+const firstLaunchCompleteKey = 'first_launch_complete';
 
 const xpKeyBase = 'playerXp';
 const coinsKeyBase = 'playerCoins'; // Legacy key kept for migration.
@@ -59,6 +62,8 @@ const currentBetKeyBase = 'playerCurrentBet';
 const streakKeyBase = 'playerWinStreak';
 const jackpotKeyBase = 'playerJackpotProgress';
 const boostsKeyBase = 'playerBoostInventory';
+const ownedRecipesKeyBase = 'ownedRecipes';
+const cookedRecipesKeyBase = 'cookedRecipes';
 
 String composeProfileKey(String base, String profileId) => '${base}_$profileId';
 
@@ -100,6 +105,8 @@ Future<void> deleteProfile(SharedPreferences prefs, String profileId) async {
   await prefs.remove(composeProfileKey(boostsKeyBase, profileId));
   await prefs.remove(composeProfileKey(usedWordsKeyBase, profileId));
   await prefs.remove(composeProfileKey(usedQuestionsKeyBase, profileId));
+  await prefs.remove(composeProfileKey(ownedRecipesKeyBase, profileId));
+  await prefs.remove(composeProfileKey(cookedRecipesKeyBase, profileId));
   final active = prefs.getString(_kActiveProfileKey);
   if (active == profileId) {
     await clearActiveProfile(prefs);
@@ -110,11 +117,7 @@ ProfileData? readProfile(SharedPreferences prefs, String profileId) {
   final name = prefs.getString('$_kProfileNamePrefix$profileId');
   if (name == null) return null;
   final avatar = prefs.getInt('$_kProfileAvatarPrefix$profileId') ?? 0;
-  return ProfileData(
-    id: profileId,
-    name: name,
-    avatarIndex: avatar,
-  );
+  return ProfileData(id: profileId, name: name, avatarIndex: avatar);
 }
 
 List<ProfileData> readAllProfiles(SharedPreferences prefs) {
@@ -162,4 +165,38 @@ Future<void> clearActiveProfile(SharedPreferences prefs) async {
   await prefs.remove(_kActiveProfileKey);
   await prefs.remove('userName');
   await prefs.remove('profileAvatar');
+}
+
+bool isOnboardingComplete(SharedPreferences prefs) =>
+    prefs.getBool(onboardingCompletedKey) ?? false;
+
+Future<void> setOnboardingComplete(
+  SharedPreferences prefs, {
+  bool value = true,
+}) async {
+  await prefs.setBool(onboardingCompletedKey, value);
+}
+
+bool isPreferenceSurveyComplete(SharedPreferences prefs) =>
+    prefs.getBool(preferenceSurveyCompletedKey) ?? false;
+
+Future<void> setPreferenceSurveyComplete(
+  SharedPreferences prefs, {
+  bool value = true,
+}) async {
+  await prefs.setBool(preferenceSurveyCompletedKey, value);
+}
+
+bool hasCompletedFirstLaunch(SharedPreferences prefs) =>
+    prefs.getBool(firstLaunchCompleteKey) ?? false;
+
+Future<void> setFirstLaunchComplete(
+  SharedPreferences prefs, {
+  bool value = true,
+}) async {
+  if (!value) {
+    await prefs.remove(firstLaunchCompleteKey);
+    return;
+  }
+  await prefs.setBool(firstLaunchCompleteKey, true);
 }

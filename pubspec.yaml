@@ -1,5 +1,5 @@
-name: casinowordsspin
-description: "A new Flutter project."
+name: sweetbonitabakery
+description: "Spin-to-cook bakery adventure built with Flutter."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -36,8 +36,6 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^2.5.1
   shared_preferences: ^2.2.3
-  flutter_tts: ^4.0.2
-  confetti: ^0.7.0
   webview_flutter: ^4.13.0
 
 dev_dependencies:
@@ -63,9 +61,11 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/words.json
+    - assets/recipes.json
     - assets/images/profiles/
     - assets/images/backgrounds/
+    - assets/images/onboarding/
+    - assets/images/cakes/
     - assets/images/wheel_outer_ring.png
     - assets/images/logo.png
     - assets/images/coins.png
@@ -75,6 +75,12 @@ flutter:
     - assets/images/bg_a.png
     - assets/images/bg_b.png
     - assets/images/win_confetii.png
+    - assets/images/ellipse_big.png
+    - assets/images/ellipse_small.png
+    - assets/images/ellipse_left.png
+    - assets/images/ellipse_right.png
+    - assets/images/vector_left.png
+    - assets/images/vector_light.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -88,9 +94,9 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Cookies
+    - family: Caroline
       fonts: 
-        - asset: assets/fonts/Cookies.ttf
+        - asset: assets/fonts/caroline-everett.otf
   
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
