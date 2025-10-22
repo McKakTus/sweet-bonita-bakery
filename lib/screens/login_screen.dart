@@ -77,7 +77,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(Images.background, fit: BoxFit.cover),
+        Image.asset(Images.backgroundA, fit: BoxFit.cover),
 
         Scaffold(
           backgroundColor: Colors.transparent,

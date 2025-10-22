@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -99,7 +100,10 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
         return Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(Images.background, fit: BoxFit.cover),
+            ImageFiltered(
+              imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+              child: Image.asset(Images.backgroundC, fit: BoxFit.cover),
+            ),
 
             Scaffold(
               backgroundColor: Colors.transparent,
@@ -119,7 +123,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                             children: [
                               const StrokeText(
                                 text: 'WELCOME, BAKER',
-                                fontSize: 48,
+                                fontSize: 36, 
                                 strokeColor: Color(0xFFD8D5EA),
                                 fillColor: Colors.white,
                                 shadowColor: Color(0xFF46557B),
@@ -171,7 +175,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                         fontSize: 20,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: 'Baker name',
+                                        labelText: 'Name',
                                         labelStyle: const TextStyle(
                                           color: Color(0xFFFFFFFF),
                                           fontSize: 18,
@@ -179,7 +183,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                         floatingLabelStyle: TextStyle(
                                           color: Colors.white,
                                         ),
-                                        hintText: 'e.g. Luna the Baker',
+                                        hintText: 'e.g. Sweet Bonita',
                                         hintStyle: const TextStyle(
                                           color: Color(0xFFFFFFFF),
                                         ),

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,7 +27,7 @@ class SplashScreen extends ConsumerStatefulWidget {
 class _SplashScreenState extends ConsumerState<SplashScreen> {
   bool _isResolving = true;
   String? _targetRoute;
-  bool _hasLaunchedBefore = false;
+  bool _hasActiveProfile = false;
 
   @override
   void initState() {
@@ -40,34 +41,37 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     final prefs = await ref.read(sharedPreferencesProvider.future);
     if (!mounted) return;
 
-    final bool hasCompletedOnboarding = isOnboardingComplete(prefs);
-    final bool hasCompletedSurvey = isPreferenceSurveyComplete(prefs);
-    final bool hasLaunchedBefore = hasCompletedFirstLaunch(prefs);
+    final profiles = readAllProfiles(prefs);
+    final bool hasProfiles = profiles.isNotEmpty;
+    final profile = readActiveProfile(prefs);
+
+    final bool hasCompletedOnboarding =
+        hasProfiles && isOnboardingComplete(prefs);
+    final bool hasCompletedSurvey =
+        hasProfiles && isPreferenceSurveyComplete(prefs);
 
     String next;
+    bool hasActiveProfile = false;
     if (!hasCompletedOnboarding) {
       next = OnboardingScreen.routeName;
     } else if (!hasCompletedSurvey) {
       next = PreferenceQuizScreen.routeName;
     } else {
-      final profile = readActiveProfile(prefs);
       if (profile != null) {
         next = HomeScreen.routeName;
+        hasActiveProfile = true;
       } else {
-        final profiles = readAllProfiles(prefs);
-        next = profiles.isNotEmpty
-            ? LoginScreen.routeName
-            : CreateAccountScreen.routeName;
+        next = hasProfiles ? LoginScreen.routeName : CreateAccountScreen.routeName;
       }
     }
 
     setState(() {
       _targetRoute = next;
       _isResolving = false;
-      _hasLaunchedBefore = hasLaunchedBefore;
+      _hasActiveProfile = hasActiveProfile;
     });
 
-    if (hasLaunchedBefore) {
+    if (hasActiveProfile) {
       await Future<void>.delayed(const Duration(milliseconds: 900));
       if (!mounted) return;
       await _goNext();
@@ -88,8 +92,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(Images.splah, fit: BoxFit.cover),
-        Container(color: Colors.black.withValues(alpha: 0.35)),
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Image.asset(Images.backgroundD, fit: BoxFit.cover),
+        ),
 
         Scaffold(
           backgroundColor: Colors.transparent,
@@ -100,10 +106,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   const SizedBox(),
-                  Image(image: AssetImage(Images.logo), width: 240),
+                  Image(image: AssetImage(Images.logo), width: 260),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
-                    child: _hasLaunchedBefore
+                    child: _hasActiveProfile
                         ? const Center(child: _ReturningLoader())
                         : SlideToStartButton(
                             label: _targetRoute == OnboardingScreen.routeName

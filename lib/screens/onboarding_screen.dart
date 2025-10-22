@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -61,8 +62,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(Images.background, fit: BoxFit.cover),
-        Container(color: Colors.black.withValues(alpha: 0.35)),
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Image.asset(Images.backgroundD, fit: BoxFit.cover),
+        ),
+
         Scaffold(
           backgroundColor: Colors.transparent,
           body: SafeArea(

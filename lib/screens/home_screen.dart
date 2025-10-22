@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -39,7 +40,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(Images.home, fit: BoxFit.cover),
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Image.asset(Images.backgroundD, fit: BoxFit.cover),
+        ),
+
         Scaffold(
           backgroundColor: Colors.transparent,
           extendBody: true,
@@ -408,14 +413,24 @@ class _HomeRecipeCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        priceLabel,
-                        style: TextStyle(
-                          color: accent,
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                      Row(
+                        children: [
+                          Image.asset(
+                            Images.coin,
+                            width: 20,
+                            height: 20,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            priceLabel,
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      )
                     ],
                   ),
                 ],

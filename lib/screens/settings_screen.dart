@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,7 +29,10 @@ class SettingsScreen extends ConsumerWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(Images.background, fit: BoxFit.cover),
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Image.asset(Images.backgroundC, fit: BoxFit.cover),
+        ),
 
         Scaffold(
           backgroundColor: Colors.transparent,
@@ -136,6 +140,9 @@ class MenuButton extends StatelessWidget {
       label: text,
       onPressed: onPressed,
       uppercase: true,
+      textStyle: const TextStyle(
+        fontSize: 22,
+      ),
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -57,7 +58,11 @@ class _RecipeShopScreenState extends ConsumerState<RecipeShopScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(Images.background, fit: BoxFit.cover),
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Image.asset(Images.backgroundC, fit: BoxFit.cover),
+        ),
+
         Scaffold(
           backgroundColor: Colors.transparent,
           body: profileAsync.when(

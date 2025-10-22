@@ -7,11 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../helpers/image_paths.dart';
 import '../models/player_progress.dart';
 import '../models/recipe.dart';
-import '../models/wheel_segment.dart';
 import '../providers/player_progress_provider.dart';
 import '../providers/recipe_providers.dart';
 import '../providers/storage_providers.dart';
-import '../providers/wheel_config_provider.dart';
 import '../widgets/snackbar.dart';
 import '../widgets/header.dart';
 import '../widgets/stroke_text.dart';
@@ -38,8 +36,8 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
   double _currentRotation = 0;
   final math.Random _random = math.Random();
 
-  List<WheelSegmentConfig> _wheelSegments = const [];
-  String? _segmentSignature;
+  List<Recipe> _wheelRecipes = const [];
+  String? _recipePoolSignature;
   bool _isSpinning = false;
   Recipe? _pendingRecipe;
 
@@ -65,7 +63,6 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
 
   @override
   Widget build(BuildContext context) {
-    final wheelConfig = ref.watch(wheelConfigProvider);
     final profileAsync = ref.watch(activeProfileProvider);
     final progressAsync = ref.watch(playerProgressProvider);
     final recipesAsync = ref.watch(unlockedRecipesProvider);
@@ -73,11 +70,11 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(Images.background, fit: BoxFit.cover),
-        BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
-          child: Container(color: Colors.black.withValues(alpha: 0.2)),
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Image.asset(Images.backgroundC, fit: BoxFit.cover),
         ),
+
         Scaffold(
           backgroundColor: Colors.transparent,
           body: profileAsync.when(
@@ -90,12 +87,11 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
               return recipesAsync.when(
                 data: (recipes) => progressAsync.when(
                   data: (progress) {
-                    _ensureWheelSegments(wheelConfig);
+                    _ensureWheelRecipes(progress, recipes);
                     return _buildContent(
                       context,
                       profile,
                       progress,
-                      wheelConfig,
                       recipes,
                     );
                   },
@@ -119,15 +115,14 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     BuildContext context,
     ProfileData profile,
     PlayerProgress progress,
-    WheelConfig config,
     List<Recipe> recipes,
   ) {
-    _ensureValidBet(progress, config);
-    final int bet = 0;
-    final bool hasSegments = _wheelSegments.isNotEmpty;
-    final bool hasChips = progress.chips >= bet;
-    final bool hasRecipes = recipes.isNotEmpty;
-    final bool canSpin = !_isSpinning && hasSegments && hasChips && hasRecipes;
+    final availableRecipes = recipes
+        .where((recipe) => !progress.cookedRecipeIds.contains(recipe.id))
+        .toList(growable: false);
+    final bool hasSegments = _wheelRecipes.length == 8;
+    final bool hasRecipes = availableRecipes.isNotEmpty;
+    final bool canSpin = !_isSpinning && hasSegments && hasRecipes;
 
     return Column(
       children: [
@@ -169,20 +164,13 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
                               controller: _controller,
                               rotationAnimation: _rotationAnimation,
                               currentRotation: _currentRotation,
-                              labels: _wheelSegments
-                                  .map(
-                                    (segment) =>
-                                        segment.displayName.toUpperCase(),
-                                  )
+                              segmentAssets: _wheelRecipes
+                                  .map((recipe) => recipe.imageAsset)
                                   .toList(growable: false),
                               enabled: canSpin,
                               onSpinPressed: () => _onWheelTapped(
-                                progress,
-                                config,
-                                recipes,
-                                hasSegments,
-                                hasChips,
-                                hasRecipes,
+                                hasSegments: hasSegments,
+                                hasRecipes: hasRecipes,
                               ),
                             ),
                           )
@@ -196,7 +184,7 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
                 const SizedBox(height: 24),
                 if (!hasRecipes)
                   const Text(
-                    'Add more recipes in the shop to keep spinning.',
+                    'Cooked everything! Unlock or purchase more recipes to spin again.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.white60),
                   ),
@@ -209,79 +197,46 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     );
   }
 
-  void _ensureWheelSegments(WheelConfig config) {
-    final signature = config.segments
-        .map((segment) => '${segment.id.name}:${segment.displayName}')
-        .join('|');
-    if (_segmentSignature == signature) {
+  void _ensureWheelRecipes(PlayerProgress progress, List<Recipe> recipes) {
+    final available = recipes
+        .where((recipe) => !progress.cookedRecipeIds.contains(recipe.id))
+        .toList(growable: false);
+    final ids = available.map((recipe) => recipe.id).toList()..sort();
+    final signature = ids.join('|');
+    if (_recipePoolSignature == signature && _wheelRecipes.length == 8) {
       return;
     }
-    _segmentSignature = signature;
+    _recipePoolSignature = signature;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       setState(() {
-        _wheelSegments = _expandSegments(config.segments);
+        _wheelRecipes = _selectWheelRecipes(available);
       });
     });
   }
 
-  void _ensureValidBet(PlayerProgress progress, WheelConfig config) {
-    if (progress.currentBet == 0) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      ref.read(playerProgressProvider.notifier).setCurrentBet(0);
-    });
-  }
-
-  void _onWheelTapped(
-    PlayerProgress progress,
-    WheelConfig config,
-    List<Recipe> recipes,
-    bool hasSegments,
-    bool hasChips,
-    bool hasRecipes,
-  ) {
+  void _onWheelTapped({required bool hasSegments, required bool hasRecipes}) {
     if (_isSpinning || !hasSegments) return;
     if (!hasRecipes) {
       _showSnack(
-        'No recipes available. Unlock more in the shop.',
+        'No uncooked recipes available. Unlock more in the shop.',
         icon: Icons.storefront_outlined,
         accentColor: const Color(0xFF6DD3FF),
       );
       return;
     }
-    _handleSpinPressed(progress, config, recipes);
+    _handleSpinPressed();
   }
 
-  Future<void> _handleSpinPressed(
-    PlayerProgress progress,
-    WheelConfig config,
-    List<Recipe> recipes,
-  ) async {
-    if (_wheelSegments.isEmpty || _isSpinning) {
+  Future<void> _handleSpinPressed() async {
+    if (_wheelRecipes.isEmpty || _isSpinning) {
       return;
     }
 
-    final cooked = progress.cookedRecipeIds;
-    final int segmentCount = _wheelSegments.length;
+    final int segmentCount = _wheelRecipes.length;
     final int targetIndex = _random.nextInt(segmentCount);
-    final WheelSegmentConfig segment = _wheelSegments[targetIndex];
-    const int bet = 0;
-    await ref.read(playerProgressProvider.notifier).setCurrentBet(bet);
-
-    final Recipe? selectedRecipe = _selectRecipeForSegment(
-      segment,
-      recipes,
-      cooked,
-    );
-    if (selectedRecipe == null) {
-      _showSnack(
-        'Could not find a recipe for this segment.',
-        icon: Icons.search_off_outlined,
-        accentColor: const Color(0xFFFFAF28),
-      );
-      return;
-    }
+    await ref.read(playerProgressProvider.notifier).setCurrentBet(0);
+    final Recipe selectedRecipe = _wheelRecipes[targetIndex];
 
     final double segmentAngle = (2 * math.pi) / segmentCount;
     final double currentNorm = _normalizeAngle(_currentRotation);
@@ -345,39 +300,19 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     }
   }
 
-  Recipe? _selectRecipeForSegment(
-    WheelSegmentConfig segment,
-    List<Recipe> recipes,
-    Set<String> cooked,
-  ) {
-    if (recipes.isEmpty) return null;
+  List<Recipe> _selectWheelRecipes(List<Recipe> available) {
+    if (available.isEmpty) return const <Recipe>[];
 
-    RecipeDifficulty? targetDifficulty;
-    final difficultyLabel = segment.baseDifficulty.trim().toLowerCase();
-    for (final difficulty in RecipeDifficulty.values) {
-      if (difficulty.name == difficultyLabel) {
-        targetDifficulty = difficulty;
-        break;
-      }
+    final pool = List<Recipe>.from(available)..shuffle(_random);
+    if (pool.length >= 8) {
+      return pool.take(8).toList(growable: false);
     }
 
-    List<Recipe> candidates = recipes;
-    if (targetDifficulty != null) {
-      final filtered = recipes
-          .where((recipe) => recipe.difficulty == targetDifficulty!)
-          .toList();
-      if (filtered.isNotEmpty) {
-        candidates = filtered;
-      }
+    final result = <Recipe>[];
+    while (result.length < 8) {
+      result.add(pool[result.length % pool.length]);
     }
-
-    final freshCandidates = candidates
-        .where((recipe) => !cooked.contains(recipe.id))
-        .toList(growable: false);
-    if (freshCandidates.isEmpty) {
-      return null;
-    }
-    return freshCandidates[_random.nextInt(freshCandidates.length)];
+    return result;
   }
 
   void _redirectToAuth() {
@@ -402,17 +337,6 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
     messenger.showSnackBar(
       buildAppSnackBar(message, icon: icon, accentColor: accentColor),
     );
-  }
-
-  List<WheelSegmentConfig> _expandSegments(List<WheelSegmentConfig> segments) {
-    final expanded = <WheelSegmentConfig>[];
-    for (final segment in segments) {
-      final count = math.max(1, math.min(segment.weight ?? 1, 4));
-      for (var i = 0; i < count; i++) {
-        expanded.add(segment);
-      }
-    }
-    return expanded.isEmpty ? segments : expanded;
   }
 
   double _normalizeAngle(double angle) {

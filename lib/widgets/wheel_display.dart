@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../helpers/image_paths.dart';
@@ -10,7 +12,7 @@ class WheelDisplay extends StatelessWidget {
     required this.controller,
     required this.rotationAnimation,
     required this.currentRotation,
-    required this.labels,
+    required this.segmentAssets,
     this.onSpinPressed,
     this.enabled = true,
   });
@@ -18,18 +20,21 @@ class WheelDisplay extends StatelessWidget {
   final AnimationController controller;
   final Animation<double>? rotationAnimation;
   final double currentRotation;
-  final List<String> labels;
+  final List<String> segmentAssets;
   final VoidCallback? onSpinPressed;
   final bool enabled;
 
   @override
   Widget build(BuildContext context) {
-    if (labels.isEmpty) {
+    if (segmentAssets.isEmpty) {
       return const SizedBox.shrink();
     }
 
     final double size = MediaQuery.of(context).size.width + 180;
-    final segmentCount = labels.length;
+    final segmentCount = segmentAssets.length;
+    final double segmentAngle = (2 * math.pi) / segmentCount;
+    final double baseStart = -math.pi / 2 - segmentAngle / 2;
+    final double radius = size / 2;
 
     return SizedBox(
       width: size,
@@ -44,14 +49,23 @@ class WheelDisplay extends StatelessWidget {
               final angle = rotationAnimation?.value ?? currentRotation;
               return Transform.rotate(angle: angle, child: child);
             },
-            child: CustomPaint(
-              painter: WheelPainter(
-                labels: List<String>.generate(
-                  segmentCount,
-                  (index) => _formatLabel(labels[index % labels.length]),
-                ),
+            child: SizedBox(
+              width: size,
+              height: size,
+              child: Stack(
+                children: [
+                  CustomPaint(
+                    painter: WheelPainter(segmentCount: segmentCount),
+                    child: SizedBox(width: size, height: size),
+                  ),
+                  for (var i = 0; i < segmentCount; i++)
+                    _WheelSegmentImage(
+                      assetPath: segmentAssets[i],
+                      angle: baseStart + i * segmentAngle + segmentAngle / 2,
+                      radius: radius,
+                    ),
+                ],
               ),
-              child: SizedBox(width: size, height: size),
             ),
           ),
 
@@ -84,13 +98,51 @@ class WheelDisplay extends StatelessWidget {
       ),
     );
   }
+}
 
-  static String _formatLabel(String text) {
-    const int limit = 10;
-    final sanitized = text.replaceAll('\n', ' ').trim();
-    if (sanitized.length <= limit) {
-      return sanitized;
-    }
-    return '${sanitized.substring(0, limit - 1)}…';
+class _WheelSegmentImage extends StatelessWidget {
+  const _WheelSegmentImage({
+    required this.assetPath,
+    required this.angle,
+    required this.radius,
+  });
+
+  final String assetPath;
+  final double angle;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final double imageSize = radius * 0.35;
+    final double distance = radius * 0.62;
+    final double centerX = radius + distance * math.cos(angle);
+    final double centerY = radius + distance * math.sin(angle);
+
+    return Positioned(
+      left: centerX - imageSize / 2,
+      top: centerY - imageSize / 2,
+      child: SizedBox(
+        width: imageSize,
+        height: imageSize,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x33000000),
+                blurRadius: 12,
+                offset: Offset(0, 6),
+              ),
+            ],
+          ),
+          child: ClipOval(
+            child: Image.asset(
+              assetPath,
+              fit: BoxFit.cover,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

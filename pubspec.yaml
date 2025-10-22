@@ -62,25 +62,10 @@ flutter:
 
   assets:
     - assets/recipes.json
-    - assets/images/profiles/
+    - assets/images/
     - assets/images/backgrounds/
-    - assets/images/onboarding/
     - assets/images/cakes/
-    - assets/images/wheel_outer_ring.png
-    - assets/images/logo.png
-    - assets/images/coins.png
-    - assets/images/xp.png
-    - assets/images/arrow.png
-    - assets/images/bg.png
-    - assets/images/bg_a.png
-    - assets/images/bg_b.png
-    - assets/images/win_confetii.png
-    - assets/images/ellipse_big.png
-    - assets/images/ellipse_small.png
-    - assets/images/ellipse_left.png
-    - assets/images/ellipse_right.png
-    - assets/images/vector_left.png
-    - assets/images/vector_light.png
+    - assets/images/profiles/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

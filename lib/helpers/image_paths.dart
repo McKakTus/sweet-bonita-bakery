@@ -2,20 +2,13 @@ class Images {
   static const String _path = 'assets/images';
 
   static const String logo = '$_path/logo.png';
-  static const String background = '$_path/bg.png';
-  static const String splah = '$_path/bg_a.png';
-   static const String home = '$_path/bg_b.png';
-  static const String arrow = '$_path/arrow.png';
-  static const String coin = '$_path/coins.png';
-  static const String xp = '$_path/xp.png';
-  static const String winConfetii = '$_path/win_confetii.png';
+  static const String backgroundA = '$_path/backgrounds/background_a.png';
+  static const String backgroundB = '$_path/backgrounds/background_b.png';
+  static const String backgroundC = '$_path/backgrounds/background_c.png';
+  static const String backgroundD = '$_path/backgrounds/background_d.png';
+  static const String coin = '$_path/ico_coin.png';
+  static const String xp = '$_path/ico_xp.png';
   static const String wheelOuterRing = '$_path/wheel_outer_ring.png';
-  static const String ellipseBig = '$_path/ellipse_big.png';
-  static const String ellipseSmall = '$_path/ellipse_small.png';
-  static const String ellipseLeft = '$_path/ellipse_left.png';
-  static const String ellipseRight = '$_path/ellipse_right.png';
-  static const String vectorLeft = '$_path/vector_left.png';
-  static const String vectorLight = '$_path/vector_light.png';
 
   static const String onboardingSpin = '$_path/onboarding/spin_wheel_placeholder.png';
   static const String onboardingDisplay = '$_path/onboarding/display_case_placeholder.png';
@@ -37,12 +30,15 @@ class Images {
     '$_path/profiles/profile_13.png',
   ];
 
-  static const List<String> backgrounds = [
-    '$_path/backgrounds/character_1.jpg',
-    '$_path/backgrounds/character_2.jpg',
-    '$_path/backgrounds/character_3.jpg',
-    '$_path/backgrounds/character_4.jpg',
-    '$_path/backgrounds/character_5.jpg',
-    '$_path/backgrounds/character_6.jpg',
+  static const List<String> cakes = [
+    '$_path/cakes/ico_chocolate_fudge.png',
+    '$_path/cakes/ico_classic_vanilla.png',
+    '$_path/cakes/ico_cookies_&_cream.png',
+    '$_path/cakes/ico_lemon_zest.png',
+    '$_path/cakes/ico_matcha_green_tea.png',
+    '$_path/cakes/ico_red_berry_dots.png',
+    '$_path/cakes/ico_red_velvet.png',
+    '$_path/cakes/ico_salted_caramel.png',
+    '$_path/cakes/ico_strawberry_shortcake.png',
   ];
 }

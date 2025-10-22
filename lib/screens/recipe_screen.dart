@@ -24,16 +24,11 @@ class RecipeScreen extends ConsumerWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(
-          recipe.imageAsset.isNotEmpty ? recipe.imageAsset : Images.background,
-          fit: BoxFit.cover,
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Image.asset(Images.backgroundC, fit: BoxFit.cover),
         ),
-        BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-          child: Container(
-            color: Colors.black.withValues(alpha: 0.5),
-          ),
-        ),
+
         Scaffold(
           backgroundColor: Colors.transparent,
           body: SafeArea(
