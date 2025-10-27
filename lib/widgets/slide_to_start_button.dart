@@ -5,7 +5,7 @@ class SlideToStartButton extends StatefulWidget {
     super.key,
     required this.label,
     required this.onCompleted,
-    this.icon = Icons.local_fire_department_rounded,
+    this.icon = Icons.keyboard_arrow_right,
     this.enabled = true,
     this.loading = false,
   });
@@ -56,7 +56,7 @@ class _SlideToStartButtonState extends State<SlideToStartButton>
       builder: (context, constraints) {
         final maxWidth = constraints.maxWidth;
         final knobSize = 62.0;
-        final horizontalPadding = 8.0;
+        final horizontalPadding = 4.0;
         final availableWidth = maxWidth - (horizontalPadding * 2) - knobSize;
 
         return GestureDetector(
@@ -83,12 +83,11 @@ class _SlideToStartButtonState extends State<SlideToStartButton>
                     enabled: widget.enabled && !widget.loading,
                     gradient: LinearGradient(
                       colors: [
-                        const Color(0xFF3B1E4F),
-                        const Color(0xFF6F2B5C),
-                        const Color(0xFFFF8A65),
+                        const Color(0xFF30F7FE),
+                        const Color(0xFF02D6DD),
                       ],
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
                     ),
                     isReady: isReady,
                   ),
@@ -108,14 +107,29 @@ class _SlideToStartButtonState extends State<SlideToStartButton>
                                       AlwaysStoppedAnimation<Color>(Colors.white),
                                 ),
                               )
-                            : Text(
-                                widget.label.toUpperCase(),
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                      color: Colors.white,
-                                      letterSpacing: 1.4,
-                                      fontWeight: FontWeight.w600,
+                            : Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  Text(
+                                    widget.label.toUpperCase(),
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.titleMedium?.copyWith(
+                                      fontSize: 26,
+                                      foreground: Paint()
+                                        ..style = PaintingStyle.stroke
+                                        ..strokeWidth = 4
+                                        ..color = const Color(0xFF04909E),
                                     ),
+                                  ),
+                                  Text(
+                                    widget.label.toUpperCase(),
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.titleMedium?.copyWith(
+                                      color: Colors.white,
+                                      fontSize: 26,
+                                    ),
+                                  ),
+                                ],
                               ),
                       ),
                     ),
@@ -125,7 +139,6 @@ class _SlideToStartButtonState extends State<SlideToStartButton>
                     child: _SlideKnob(
                       size: knobSize,
                       icon: widget.icon,
-                      isReady: isReady,
                       enabled: widget.enabled && !widget.loading,
                     ),
                   ),
@@ -183,40 +196,67 @@ class _SlideTrack extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      height: 72,
+      height: 70,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(40),
         gradient: enabled ? gradient : null,
         color: enabled ? null : Colors.white12,
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF450F36).withOpacity(enabled ? 0.6 : 0.2),
-            blurRadius: enabled ? 24 : 8,
-            offset: const Offset(0, 12),
+            color: Colors.white,
+            spreadRadius: 4,
+            blurRadius: 0,
           ),
         ],
-        border: Border.all(
-          color: isReady
-              ? const Color(0xFFFFC978)
-              : const Color(0xFF32113E).withOpacity(enabled ? 0.8 : 0.4),
-          width: 2,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(40),
+        child: CustomPaint(
+          painter: _DotsPatternPainter(isReady: isReady),
+          child: const SizedBox.expand(),
         ),
       ),
     );
   }
 }
 
+class _DotsPatternPainter extends CustomPainter {
+  const _DotsPatternPainter({
+    required this.isReady,
+  });
+
+  final bool isReady;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = isReady ? Colors.transparent : Colors.white.withOpacity(0.6)
+      ..style = PaintingStyle.fill;
+
+    const spacingX = 14.0;
+    const spacingY = 12.0;
+    const radius = 1.3;
+
+    for (double y = spacingY / 2; y < size.height; y += spacingY) {
+      for (double x = spacingX / 2; x < size.width; x += spacingX) {
+        canvas.drawCircle(Offset(x, y), radius, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class _SlideKnob extends StatelessWidget {
   const _SlideKnob({
     required this.size,
     required this.icon,
-    required this.isReady,
     required this.enabled,
   });
 
   final double size;
   final IconData icon;
-  final bool isReady;
   final bool enabled;
 
   @override
@@ -227,23 +267,23 @@ class _SlideKnob extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: enabled ? const Color(0xFFFFF3D9) : Colors.white12,
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF32113E).withOpacity(0.55),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        gradient: LinearGradient(
+          colors: [
+            const Color(0xFF30F7FE),
+            const Color(0xFF02D6DD),
+          ],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
         border: Border.all(
-          color: isReady ? const Color(0xFFFFAF28) : const Color(0xFFFFE3AC),
+          color: const Color(0xFFFFFFFF),
           width: 3,
         ),
       ),
       child: Icon(
         icon,
-        color: isReady ? const Color(0xFFE65100) : const Color(0xFFB25A00),
-        size: 28,
+        color: const Color(0xFFFFFFFF),
+        size: 36,
       ),
     );
   }

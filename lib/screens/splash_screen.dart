@@ -108,13 +108,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                   const SizedBox(),
                   Image(image: AssetImage(Images.logo), width: 260),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
+                    padding: const EdgeInsets.fromLTRB(32, 0, 32, 40),
                     child: _hasActiveProfile
                         ? const Center(child: _ReturningLoader())
                         : SlideToStartButton(
-                            label: _targetRoute == OnboardingScreen.routeName
-                                ? 'Slide to tour the bakery'
-                                : 'Slide to reopen the ovens',
+                            label: 'Get Started',
                             onCompleted: () {
                               _goNext();
                             },

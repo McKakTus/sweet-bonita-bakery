@@ -65,6 +65,7 @@ flutter:
     - assets/images/
     - assets/images/backgrounds/
     - assets/images/cakes/
+    - assets/images/onboarding/
     - assets/images/profiles/
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -79,9 +80,9 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Caroline
+    - family: LilitaOne
       fonts: 
-        - asset: assets/fonts/caroline-everett.otf
+        - asset: assets/fonts/LilitaOne-Regular.ttf
   
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

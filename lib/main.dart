@@ -32,13 +32,13 @@ class SweetBonitaBakeryApp extends StatelessWidget {
       title: 'Sweet Bonita Bakery',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        fontFamily: 'Caroline',
+        fontFamily: 'LilitaOne',
         useMaterial3: true,
         colorScheme: colorScheme,
         scaffoldBackgroundColor: const Color(0xFF1A1222),
         textTheme: const TextTheme(
-          displaySmall: TextStyle(fontFamily: 'Caroline', letterSpacing: 1.1),
-          headlineSmall: TextStyle(fontFamily: 'Caroline', letterSpacing: 1.05),
+          displaySmall: TextStyle(fontFamily: 'LilitaOne', letterSpacing: 1.1),
+          headlineSmall: TextStyle(fontFamily: 'LilitaOne', letterSpacing: 1.05),
         ),
         appBarTheme: AppBarTheme(
           backgroundColor: colorScheme.surface,

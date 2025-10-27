@@ -10,9 +10,9 @@ class Images {
   static const String xp = '$_path/ico_xp.png';
   static const String wheelOuterRing = '$_path/wheel_outer_ring.png';
 
-  static const String onboardingSpin = '$_path/onboarding/spin_wheel_placeholder.png';
-  static const String onboardingDisplay = '$_path/onboarding/display_case_placeholder.png';
-  static const String onboardingCelebrate = '$_path/onboarding/celebrate_placeholder.png';
+  static const String onboardingSpin = '$_path/onboarding/onboarding_1.png';
+  static const String onboardingDisplay = '$_path/onboarding/onboarding_2.png';
+  static const String onboardingCelebrate = '$_path/onboarding/onboarding_3.png';
 
   static const List<String> profiles = [
     '$_path/profiles/profile_1.png',
