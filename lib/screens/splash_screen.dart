@@ -1,11 +1,12 @@
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sweetbonitabakery/widgets/outlined_text.dart';
 
 import '../helpers/image_paths.dart';
 import '../widgets/slide_to_start_button.dart';
+import '../widgets/outlined_text.dart';
 
 import '../providers/storage_providers.dart';
 
@@ -71,11 +72,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       _hasActiveProfile = hasActiveProfile;
     });
 
-    if (hasActiveProfile) {
-      await Future<void>.delayed(const Duration(milliseconds: 900));
-      if (!mounted) return;
-      await _goNext();
-    }
   }
 
   Future<void> _goNext() async {
@@ -110,7 +106,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(32, 0, 32, 40),
                     child: _hasActiveProfile
-                        ? const Center(child: _ReturningLoader())
+                        ? Center(
+                            child: _ReturningLoader(
+                              onCompleted: _goNext,
+                            ),
+                          )
                         : SlideToStartButton(
                             label: 'Get Started',
                             onCompleted: () {
@@ -131,7 +131,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 }
 
 class _ReturningLoader extends StatefulWidget {
-  const _ReturningLoader();
+  const _ReturningLoader({required this.onCompleted});
+
+  final Future<void> Function() onCompleted;
 
   @override
   State<_ReturningLoader> createState() => _ReturningLoaderState();
@@ -140,67 +142,93 @@ class _ReturningLoader extends StatefulWidget {
 class _ReturningLoaderState extends State<_ReturningLoader>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
+  late final Animation<double> _progress;
+  bool _hasReportedCompletion = false;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1100),
-    )..repeat();
+      duration: const Duration(milliseconds: 1800),
+    );
+    _progress = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOutCubic,
+    );
+    _controller.addStatusListener(_handleStatus);
+    _controller.forward();
   }
 
   @override
   void dispose() {
+    _controller.removeStatusListener(_handleStatus);
     _controller.dispose();
     super.dispose();
   }
 
+  void _handleStatus(AnimationStatus status) {
+    if (status == AnimationStatus.completed && !_hasReportedCompletion) {
+      _hasReportedCompletion = true;
+      widget.onCompleted();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final Color active = colorScheme.primary;
-    final Color inactive = active.withOpacity(0.25);
-    const int dotCount = 10;
-    const double size = 62;
-    const double radius = size * 0.34;
-    const double dotSize = size * 0.14;
+    final Color accent = const Color(0xFFF345A9);
+    final Color track = Colors.white.withOpacity(0.35);
+    final double barHeight = 14;
+    final double borderRadius = barHeight * 0.75;
 
     return SizedBox(
-      width: size,
-      height: size,
+      width: 240,
       child: AnimatedBuilder(
-        animation: _controller,
+        animation: _progress,
         builder: (context, _) {
-          return Stack(
-            alignment: Alignment.center,
-            children: List.generate(dotCount, (index) {
-              final double angle = (index / dotCount) * 2 * math.pi;
-              final double phase = (_controller.value + index / dotCount) % 1.0;
-              final double intensity =
-                  1 - (2 * (phase - 0.5).abs()).clamp(0.0, 1.0);
-              final double scale = 0.66 + (0.34 * intensity);
-              final Color color =
-                  Color.lerp(inactive, active, intensity) ??
-                  active.withOpacity(0.6);
-
-              return Transform.translate(
-                offset: Offset(
-                  radius * math.cos(angle),
-                  radius * math.sin(angle),
-                ),
-                child: Transform.scale(
-                  scale: scale,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
+          final double value = _progress.value;
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(borderRadius),
+                child: Stack(
+                  children: [
+                    Container(
+                      height: barHeight,
+                      decoration: BoxDecoration(
+                        color: track,
+                        borderRadius: BorderRadius.circular(borderRadius),
+                      ),
                     ),
-                    child: SizedBox.square(dimension: dotSize),
-                  ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: FractionallySizedBox(
+                        widthFactor: value.clamp(0.0, 1.0),
+                        child: Container(
+                          height: barHeight,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                accent,
+                                accent.withOpacity(0.85),
+                              ],
+                            ),
+                            borderRadius:
+                                BorderRadius.circular(borderRadius),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              );
-            }),
+              ),
+              const SizedBox(height: 12),
+              OutlinedText(
+                text: '${(value * 100).round()}%',
+
+              ),
+            ],
           );
         },
       ),

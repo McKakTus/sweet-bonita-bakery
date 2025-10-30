@@ -13,8 +13,13 @@ import '../widgets/header.dart';
 import '../widgets/snackbar.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stroke_text.dart';
+import '../widgets/outlined_text.dart';
+import '../widgets/bottom_navbar.dart';
 
 import 'stats_screen.dart';
+import 'home_screen.dart';
+import 'settings_screen.dart';
+import 'spin_screen.dart';
 
 class RecipeShopScreen extends ConsumerStatefulWidget {
   const RecipeShopScreen({super.key});
@@ -65,6 +70,16 @@ class _RecipeShopScreenState extends ConsumerState<RecipeShopScreen> {
 
         Scaffold(
           backgroundColor: Colors.transparent,
+          extendBody: true,
+          bottomNavigationBar: SafeArea(
+            top: false,
+            bottom: false,
+            minimum: EdgeInsets.zero,
+            child: BottomNavbar(
+              current: NavItem.shop,
+              onTap: _handleNavTap,
+            ),
+          ),
           body: profileAsync.when(
             data: (profile) {
               if (profile == null) {
@@ -107,33 +122,31 @@ class _RecipeShopScreenState extends ConsumerState<RecipeShopScreen> {
         ),
         Expanded(
           child: CustomScrollView(
+            physics: const BouncingScrollPhysics(),
             controller: _scrollController,
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(24, 32, 24, 28),
+                padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
                 sliver: SliverToBoxAdapter(
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: const [
                       StrokeText(
-                        text: 'RECIPE MARKET',
-                        fontSize: 44,
-                        strokeColor: Color(0xFFD8D5EA),
-                        fillColor: Colors.white,
-                        shadowColor: Color(0xFF46557B),
-                        shadowBlurRadius: 2,
-                        height: 1.1,
-                        textAlign: TextAlign.center,
+                        text: 'Recipe Shop',
+                        fontSize: 42,
+                        strokeColor: Color(0xFF00B8D3),
+                        shadowColor: Color(0xFF00B8D3),
                       ),
                       SizedBox(height: 16),
-                      Text(
-                        'Spend your coins on fresh bakes to expand the menu.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white60,
-                          fontSize: 16,
-                          decoration: TextDecoration.none,
-                        ),
+                      StrokeText(
+                        text: 'Spend your coins on fresh bakes to expand the menu',
+                        fontSize: 18,
+                        height: 1.2,
+                        fillColor: Color(0xFF00B8D3),
+                        strokeColor: Color(0xFFFFFFFF),
+                        shadowColor: Color(0xFFFFFFFF),
+                        strokeWidth: 2,
+                        shadowOffset: Offset(0, 2),
                       ),
                     ],
                   ),
@@ -180,19 +193,19 @@ class _RecipeShopScreenState extends ConsumerState<RecipeShopScreen> {
                   ),
                 ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 48),
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 140),
                 sliver: SliverToBoxAdapter(
                   child: Column(
                     children: [
                       if (_hasMore)
                         PrimaryButton(
                           label: 'Show more recipes',
+                          fontSize: 24,
                           onPressed: () {
                             setState(() {
                               _visibleCount = _determineNextCount(_visibleCount);
                             });
                           },
-                          uppercase: false,
                         ),
                     ],
                   ),
@@ -218,6 +231,26 @@ class _RecipeShopScreenState extends ConsumerState<RecipeShopScreen> {
         _visibleCount = _determineNextCount(0);
       });
     });
+  }
+
+  void _handleNavTap(NavItem item) {
+    if (item == NavItem.shop) return;
+    switch (item) {
+      case NavItem.home:
+        Navigator.of(context).pushNamed(HomeScreen.routeName);
+        return;
+      case NavItem.shop:
+        break;
+      case NavItem.wheel:
+        Navigator.of(context).pushNamed(SpinScreen.routeName);
+        break;
+      case NavItem.stats:
+        Navigator.of(context).pushNamed(StatsScreen.routeName);
+        break;
+      case NavItem.settings:
+        Navigator.of(context).pushNamed(SettingsScreen.routeName);
+        break;
+    }
   }
 
   void _onScroll() {
@@ -280,101 +313,131 @@ class _RecipeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final Color accent = theme.colorScheme.primary;
+    final String categoryLabel = (recipe.category.isNotEmpty
+            ? recipe.category
+            : 'Sweet treat')
+        .toLowerCase();
     final bool affordable = coins >= recipe.price;
+
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: _cardDecoration,
+      decoration: BoxDecoration(
+        color: Colors.white60,
+        borderRadius: BorderRadius.circular(44),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 34,
+            offset: Offset(0, 18),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Image.asset(
-                  recipe.imageAsset,
-                  width: 96,
-                  height: 96,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(width: 16),
+              _ProductImage(assetPath: recipe.imageAsset),
+              const SizedBox(width: 24),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      recipe.name,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        decoration: TextDecoration.none,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      recipe.category,
-                      style: const TextStyle(
-                        color: Colors.white60,
-                        fontSize: 14,
-                        decoration: TextDecoration.none,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      recipe.description,
-                      maxLines: 3,
+                    OutlinedText(
+                      text: categoryLabel,
+                      fontSize: 16,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        fontSize: 14,
-                        decoration: TextDecoration.none,
-                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    StrokeText(
+                      text: recipe.name,
+                      fontSize: 28,
+                      height: 1.2,
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 18),
+          OutlinedText(
+            text: recipe.description,
+            fontSize: 18,
+            height: 1.4,
+          ),
+          const SizedBox(height: 24),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  const Image(
-                    image: AssetImage(Images.coin),
-                    width: 24,
-                    height: 24,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    recipe.price.toString(),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      decoration: TextDecoration.none,
-                    ),
-                  ),
-                ],
+              Image.asset(
+                Images.coin,
+                width: 24,
+                height: 24,
               ),
+              const SizedBox(width: 6),
+              Text(
+                recipe.price.toString(),
+                style: TextStyle(
+                  color: accent,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  decoration: TextDecoration.none,
+                ),
+              ),
+              const Spacer(),
               SizedBox(
-                width: 120,
+                width: 150,
                 child: PrimaryButton(
                   label: 'Unlock',
+                  backgroundAsset: Images.btnSmall,
                   enabled: affordable && !pending,
                   busy: pending,
-                  textStyle: const TextStyle(fontSize: 18),
+                  fontSize: 18,
+                  boxFit: BoxFit.fill,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   onPressed: affordable && !pending ? onPurchase : null,
-                  uppercase: false,
                 ),
               ),
             ],
           ),
         ],
+      ),  
+    );
+  }
+}
+
+class _ProductImage extends StatelessWidget {
+  const _ProductImage({required this.assetPath});
+
+  final String assetPath;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 140,
+      height: 140,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white38, width: 3),
+        gradient: const RadialGradient(
+          colors: [
+            Color(0xFFFFFFFF),
+            Color(0xFFFF699E),
+          ],
+          center: Alignment.center,
+          radius: 0.75,
+          stops: [0.45, 1.0],
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: ClipOval(
+          child: Image.asset(
+            assetPath,
+            fit: BoxFit.cover,
+          ),
+        ),
       ),
     );
   }

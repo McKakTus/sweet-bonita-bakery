@@ -12,12 +12,14 @@ import '../widgets/header.dart';
 import '../widgets/bottom_navbar.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stroke_text.dart';
+import '../widgets/outlined_text.dart';
 
 import 'profile_screen.dart';
 import 'recipe_shop_screen.dart';
 import 'settings_screen.dart';
 import 'spin_screen.dart';
 import 'stats_screen.dart';
+import 'user_recipe_form_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -42,7 +44,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       children: [
         ImageFiltered(
           imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-          child: Image.asset(Images.backgroundD, fit: BoxFit.cover),
+          child: Image.asset(Images.backgroundC, fit: BoxFit.cover),
         ),
 
         Scaffold(
@@ -109,21 +111,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const StrokeText(
-                  text: "TODAY'S PICKS",
+                  text: "Today's Picks",
                   fontSize: 42,
-                  strokeColor: Color(0xFF3A2754),
-                  fillColor: Colors.white,
-                  shadowColor: Color(0xCC1A1222),
-                  shadowBlurRadius: 2,
+                  strokeColor: Color(0xFF00B8D3),
+                  shadowColor: Color(0xFF00B8D3),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Choose a category and preview the sweetest creations waiting for you.',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 16,
-                    height: 1.3,
-                  ),
+                const StrokeText(
+                  text: 'Choose a category and preview the sweetest creations waiting for you',
+                  fontSize: 18,
+                  height: 1.2,
+                  fillColor: Color(0xFF00B8D3),
+                  strokeColor: Color(0xFFFFFFFF),
+                  shadowColor: Color(0xFFFFFFFF),
+                  strokeWidth: 2,
+                  shadowOffset: Offset(0, 2),
                 ),
                 const SizedBox(height: 22),
                 _CategorySelector(
@@ -154,7 +156,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   label: 'Spin the Wheel',
                   onPressed: () =>
                       Navigator.of(context).pushNamed(SpinScreen.routeName),
-                  uppercase: false,
+                ),
+                const SizedBox(height: 16),
+                PrimaryButton(
+                  label: 'Create Recipe',
+                  backgroundAsset: Images.buttonPink,
+                  strokeColor: Color(0xFFC92B7F),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const UserRecipeFormScreen(),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -220,6 +234,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         return;
       case NavItem.shop:
         Navigator.of(context).pushNamed(RecipeShopScreen.routeName);
+        break;
+      case NavItem.wheel:
+        Navigator.of(context).pushNamed(SpinScreen.routeName);
         break;
       case NavItem.stats:
         Navigator.of(context).pushNamed(StatsScreen.routeName);
@@ -293,7 +310,7 @@ class _CategorySelector extends StatelessWidget {
           for (final category in categories)
             Padding(
               padding: EdgeInsets.only(
-                right: category == categories.last ? 0 : 16,
+                right: category == categories.last ? 0 : 6,
               ),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -304,15 +321,17 @@ class _CategorySelector extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        category.toUpperCase(),
-                        style: TextStyle(
-                          color: selected == category
-                              ? Colors.white
-                              : Colors.white60,
-                          fontSize: 14,
-                          letterSpacing: 1.2,
-                        ),
+                      StrokeText(
+                        text: category,
+                        strokeColor: selected == category
+                            ? Color(0xFFFF699E)
+                            : Color(0xFF00B8D3).withOpacity(0.5),
+                        shadowColor: selected == category 
+                            ? Color(0xFFFF699E)
+                            : Color(0xFF00B8D3).withOpacity(0.5),    
+                        fontSize: 22,
+                        strokeWidth: 3,
+                        shadowOffset: Offset(0, 3),
                       ),
                       const SizedBox(height: 8),
                       AnimatedContainer(
@@ -351,21 +370,23 @@ class _HomeRecipeCard extends StatelessWidget {
             ? recipe.category
             : "Sweet snack")
         .toLowerCase();
-    final priceLabel = recipe.price > 0 ? "\$${recipe.price}" : "Free";
+    final String? priceLabel =
+        recipe.price > 0 ? "${recipe.price}" : null;
 
     final EdgeInsets textPadding = alignLeft
         ? const EdgeInsets.fromLTRB(180, 32, 30, 36)
         : const EdgeInsets.fromLTRB(30, 32, 180, 36);
 
-    return SizedBox(
+    return Container(
       width: double.infinity,
+      constraints: const BoxConstraints(minHeight: 220),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Colors.white60,
                 borderRadius: BorderRadius.circular(44),
                 boxShadow: const [
                   BoxShadow(
@@ -383,54 +404,45 @@ class _HomeRecipeCard extends StatelessWidget {
             child: Padding(
               padding: textPadding,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        categoryLabel,
-                        style: const TextStyle(
-                          color: Color(0xFF8F95A3),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 0.5,
-                        ),
-                        maxLines: 1,
+                      OutlinedText(
+                        text: categoryLabel,
+                        fontSize: 16,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 10),
-                      Text(
-                        recipe.name,
-                        style: const TextStyle(
-                          color: Color(0xFF141419),
-                          fontSize: 28,
-                          fontWeight: FontWeight.w800,
-                          height: 1.05,
-                        ),
+                      const SizedBox(height: 12),
+                      StrokeText(
+                        text: recipe.name,
+                        fontSize: 28,
+                        height: 1.2,
                         maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Image.asset(
-                            Images.coin,
-                            width: 20,
-                            height: 20,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            priceLabel,
-                            style: TextStyle(
-                              color: accent,
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
+                      if (priceLabel != null) ...[
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Image.asset(
+                              Images.coin,
+                              width: 20,
+                              height: 20,
                             ),
-                          ),
-                        ],
-                      )
+                            const SizedBox(width: 6),
+                            Text(
+                              priceLabel,
+                              style: TextStyle(
+                                color: accent,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ],
@@ -444,34 +456,38 @@ class _HomeRecipeCard extends StatelessWidget {
   }
 
   Widget _buildProductImage() {
-    return Positioned(
-      left: alignLeft ? -36 : null,
-      right: alignLeft ? null : -36,
-      top: 16,
-      child: Container(
-        width: 192,
-        height: 192,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x33000000),
-              blurRadius: 30,
-              offset: Offset(0, 22),
+    final Alignment alignment =
+        alignLeft ? Alignment.centerLeft : Alignment.centerRight;
+    final Offset offset =
+        alignLeft ? const Offset(-36, 0) : const Offset(36, 0);
+
+    return Positioned.fill(
+      child: Align(
+        alignment: alignment,
+        child: Transform.translate(
+          offset: offset,
+          child: Container(
+            width: 192,
+            height: 192,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white38, width: 3),
+              gradient: const RadialGradient(
+                colors: [
+                  Color(0xFFFFFFFF),
+                  Color(0xFFFF699E),
+                ],
+                center: Alignment.center,
+                radius: 0.75,
+                stops: [0.45, 1.0],
+              ),
             ),
-          ],
-          gradient: LinearGradient(
-            colors: [Color(0xFF5B37D1), Color(0xFF21144F)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: ClipOval(
-            child: Image.asset(
-              recipe.imageAsset,
-              fit: BoxFit.cover,
+            child: ClipOval(
+              child: Image.asset(
+                recipe.imageAsset,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),

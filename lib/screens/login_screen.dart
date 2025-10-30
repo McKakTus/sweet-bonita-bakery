@@ -1,9 +1,11 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../helpers/image_paths.dart';
 import '../providers/player_progress_provider.dart';
 import '../providers/storage_providers.dart';
+import '../widgets/input.dart';
 import '../widgets/snackbar.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stroke_text.dart';
@@ -55,7 +57,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         buildAppSnackBar(
           'No baker found for "$name".',
           icon: Icons.error_outline_rounded,
-          accentColor: const Color(0xFFFF6E6E),
+          accentColor: const Color(0xFFFF699E),
         ),
       );
       return;
@@ -77,7 +79,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(Images.backgroundA, fit: BoxFit.cover),
+        ImageFiltered(
+          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Image.asset(Images.backgroundC, fit: BoxFit.cover),
+        ),
 
         Scaffold(
           backgroundColor: Colors.transparent,
@@ -94,19 +99,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: Column(
                       children: [
                         const StrokeText(
-                          text: 'LOG IN',
-                          fontSize: 48,
-                          strokeColor: Color(0xFFD8D5EA),
-                          fillColor: Colors.white,
-                          shadowColor: Color(0xFF46557B),
-                          shadowBlurRadius: 2,
-                          shadowOffset: Offset(0, 2),
+                          text: 'Login',
+                          fontSize: 42,
                         ),
                         const SizedBox(height: 12),
-                        const Text(
-                          'Enter the baker name you used\n when setting up your kitchen',
+                        StrokeText(
+                          text: 'Enter the baker name you used when setting\n up your kitchen',
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.white70, fontSize: 16),
+                          height: 1.4,
+                          fontSize: 16,
+                          strokeWidth: 2,
+                          shadowOffset: Offset(0, 2),
                         ),
                         const SizedBox(height: 32),
                         Container(
@@ -117,66 +120,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             crossAxisAlignment:
                                 CrossAxisAlignment.stretch,
                             children: [
-                              TextFormField(
+                              Input(
                                 controller: _nameController,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                ),
-                                decoration: InputDecoration(
-                                  labelText: 'Baker name',
-                                  labelStyle: const TextStyle(
-                                    color: Color(0xFFFFFFFF),
-                                    fontSize: 18,
-                                  ),
-                                  floatingLabelStyle: TextStyle(
-                                    color: Colors.white,
-                                  ),
-                                  hintStyle: const TextStyle(
-                                    color: Color(0xFFFFFFFF),
-                                  ),
-                                  filled: true,
-                                  fillColor: const Color(0x44FFFFFF),
-                                  contentPadding:
-                                      const EdgeInsets.symmetric(
-                                        horizontal: 20,
-                                        vertical: 16,
-                                      ),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      36,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Color(0xFFD8D5EA),
-                                    ),
-                                  ),
-                                  enabledBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      36,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Color(0xFFD8D5EA),
-                                    ),
-                                  ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      36,
-                                    ),
-                                  borderSide: BorderSide(
-                                    color: Color(0xFFD8D5EA),
-                                  ),
-                                ),
-                              ),
-                              validator: (value) {
-                                if (value == null ||
-                                    value.trim().isEmpty) {
-                                    return 'Please enter your baker name.';
+                                labelText: 'Name',
+                                hintText: 'e.g. Sweet Bonita',
+                                textCapitalization:
+                                    TextCapitalization.words,
+                                textInputAction: TextInputAction.done,
+                                validator: (value) {
+                                  if (value == null ||
+                                      value.trim().isEmpty) {
+                                    return 'Please enter your name to continue';
                                   }
                                   return null;
                                 },
                               ),
                               const SizedBox(height: 24),
-
                               PrimaryButton(
                                 label: 'Enter bakery',
                                 onPressed: _login,
@@ -186,19 +145,69 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ],
                           ),
                         ),
-
                         const Spacer(),
-
                         TextButton(
                           onPressed: _isLoading
                               ? null
                               : () =>
-                                    Navigator.of(context).pushReplacementNamed(
-                                      CreateAccountScreen.routeName,
+                                  Navigator.of(context).pushReplacementNamed(
+                                    CreateAccountScreen.routeName,
+                                  ),
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: 'Need a new baker profile? ',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: 'LilitaOne',
+                                        foreground: Paint()
+                                          ..style = PaintingStyle.stroke
+                                          ..strokeWidth = 2
+                                          ..color = const Color(0xFFFFFFFF),
+                                      ),
                                     ),
-                          child: const Text(
-                            'Need a new baker profile? Create one',
-                            style: TextStyle(color: Colors.white70),
+                                    TextSpan(
+                                      text: 'Create one',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: 'LilitaOne',
+                                        foreground: Paint()
+                                          ..style = PaintingStyle.stroke
+                                          ..strokeWidth = 2
+                                          ..color = const Color(0xFFFFFFFF),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              RichText(
+                                text: const TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: 'Need a new baker profile? ',
+                                      style: TextStyle(
+                                        color: Color(0xFF00B8D3),
+                                        fontSize: 16,
+                                        fontFamily: 'LilitaOne',
+                                      ),
+                                    ),
+                                    TextSpan(
+                                      text: 'Create one',
+                                      style: TextStyle(
+                                        color: Color(0xFFFF699E),
+                                        fontSize: 16,
+                                        fontFamily: 'LilitaOne',
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],

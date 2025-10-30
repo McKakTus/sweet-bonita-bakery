@@ -8,6 +8,7 @@ import '../models/recipe.dart';
 import '../providers/player_progress_provider.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stroke_text.dart';
+import '../widgets/outlined_text.dart';
 
 class RecipeScreen extends ConsumerWidget {
   const RecipeScreen({super.key, required this.recipe});
@@ -25,43 +26,53 @@ class RecipeScreen extends ConsumerWidget {
       fit: StackFit.expand,
       children: [
         ImageFiltered(
-          imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          imageFilter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Image.asset(Images.backgroundC, fit: BoxFit.cover),
         ),
 
         Scaffold(
           backgroundColor: Colors.transparent,
           body: SafeArea(
+            bottom: false,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 38),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  IconButton(
-                    onPressed: () => Navigator.of(context).pop(false),
-                    icon: const Icon(Icons.close_rounded, color: Colors.white),
-                  ),
-                  const SizedBox(height: 12),
-                  StrokeText(
-                    text: recipe.name,
-                    fontSize: 42,
-                    strokeColor: const Color(0x66000000),
-                    fillColor: Colors.white,
-                    shadowColor: Colors.black45,
-                    shadowBlurRadius: 6,
-                  ),
-                  const SizedBox(height: 8),
                   Row(
                     children: [
-                      _InfoChip(label: recipe.category.toUpperCase()),
-                      const SizedBox(width: 8),
-                      _InfoChip(label: recipe.difficultyLabel),
+                      InkWell(
+                        onTap: () => Navigator.of(context).pop(),
+                        child: Ink.image(
+                          image: Image.asset(Images.btnAction).image,
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.fill,
+                          child: const Center(
+                            child: Icon(
+                              Icons.keyboard_arrow_left,
+                              color: Colors.white,
+                              size: 32,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: StrokeText(
+                          text: recipe.name,
+                          fontSize: 32,
+                        ),
+                      )
                     ],
                   ),
+                  const SizedBox(height: 18),
+                  _InfoChip(label: recipe.category),
                   const SizedBox(height: 16),
-                  Text(
-                    recipe.description,
-                    style: const TextStyle(color: Colors.white70, fontSize: 16, height: 1.4),
+                  OutlinedText(
+                    text: recipe.description,
+                    fontSize: 20,
+                    height: 1.4,
                   ),
                   const SizedBox(height: 24),
                   _SectionTitle(title: 'Ingredients'),
@@ -72,11 +83,14 @@ class RecipeScreen extends ConsumerWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('• ', style: TextStyle(color: Colors.white70, fontSize: 16)),
+                          const OutlinedText(
+                            text: '• ', 
+                            fontSize: 18,
+                          ),
                           Expanded(
-                            child: Text(
-                              ingredient,
-                              style: const TextStyle(color: Colors.white, fontSize: 16),
+                            child: OutlinedText(
+                              text: ingredient,
+                              fontSize: 18,
                             ),
                           ),
                         ],
@@ -92,47 +106,24 @@ class RecipeScreen extends ConsumerWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            '${entry.key + 1}. ',
-                            style: const TextStyle(color: Colors.orangeAccent, fontSize: 16),
+                          OutlinedText(
+                            text: '${entry.key + 1}. ',
+                            fontSize: 18,
                           ),
                           Expanded(
-                            child: Text(
-                              entry.value,
-                              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.4),
+                            child: OutlinedText(
+                              text: entry.value,
+                              fontSize: 18,
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  _SectionTitle(title: 'Cooking Reward'),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      if (rewardPlan.coins > 0)
-                        _RewardPill(
-                          icon: Images.coin,
-                          label: '+${rewardPlan.coins} coins',
-                        ),
-                      if (rewardPlan.coins > 0 && rewardPlan.xp > 0)
-                        const SizedBox(width: 8),
-                      if (rewardPlan.xp > 0)
-                        _RewardPill(
-                          icon: Images.xp,
-                          label: '+${rewardPlan.xp} XP',
-                        ),
-                      if (rewardPlan.coins <= 0 && rewardPlan.xp <= 0)
-                        const Text(
-                          'No reward here—just the joy of baking!',
-                          style: TextStyle(color: Colors.white70),
-                        ),
-                    ],
-                  ),
                   const SizedBox(height: 32),
                   PrimaryButton(
                     label: alreadyCooked ? 'Recipe already cooked' : 'Mark as cooked',
+                    fontSize: 24,
                     enabled: !alreadyCooked,
                     onPressed: alreadyCooked
                         ? null
@@ -241,57 +232,66 @@ class _CelebrationDialogState extends State<_CelebrationDialog> {
         child: Container(
           constraints: const BoxConstraints(maxWidth: 320),
           margin: const EdgeInsets.symmetric(horizontal: 28),
-          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 26),
+          padding: const EdgeInsets.fromLTRB(30, 32, 30, 30),
           decoration: BoxDecoration(
-            color: const Color(0xFF321A4A),
-            borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: const Color(0x44FFFFFF), width: 1.5),
+            borderRadius: BorderRadius.circular(46),
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFFFFF4FC),
+                Color(0xFFE8E6FF),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            border: Border.all(
+              color: const Color(0xFFFF8FCA).withValues(alpha: 0.45),
+              width: 1.6,
+            ),
             boxShadow: const [
-              BoxShadow(color: Color(0x66000000), blurRadius: 24, offset: Offset(0, 14)),
+              BoxShadow(
+                color: Color(0x26000000),
+                blurRadius: 28,
+                offset: Offset(0, 20),
+              ),
             ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.celebration_rounded, color: Color(0xFFFFD166), size: 48),
-              const SizedBox(height: 14),
-              Text(
-                'Cooked ${widget.recipeName}!'.toUpperCase(),
+              StrokeText(
+                text: 'Cooked - ${widget.recipeName}!',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
+                height: 1.3,
+                fontSize: 24,
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Another creation for your bakery window!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Color(0xFF746794),
+                  fontSize: 15,
+                  height: 1.4,
                   decoration: TextDecoration.none,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 20),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (widget.rewardPlan.coins > 0)
                     _RewardChip(
                       icon: Images.coin,
-                      label: '+${widget.rewardPlan.coins}',
+                      label: '+${widget.rewardPlan.coins} Coins',
                     ),
-                  if (widget.rewardPlan.coins > 0 && widget.rewardPlan.xp > 0)
-                    const SizedBox(width: 12),
+                  const SizedBox(width: 12),
                   if (widget.rewardPlan.xp > 0)
                     _RewardChip(
                       icon: Images.xp,
                       label: '+${widget.rewardPlan.xp} XP',
                     ),
                 ],
-              ),
-              const SizedBox(height: 14),
-              const Text(
-                'Keep the ovens warm for the next challenge!',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 14,
-                  decoration: TextDecoration.none,
-                ),
               ),
             ],
           ),
@@ -310,20 +310,35 @@ class _RewardChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0x33FFFFFF),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0x44FFFFFF)),
+        color: Colors.white,
+        border: Border.all(
+          color: const Color(0xFFFF8FCA).withValues(alpha: 0.5),
+          width: 1.4,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1A000000),
+            blurRadius: 12,
+            offset: Offset(0, 8),
+          ),
+        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image(image: AssetImage(icon), width: 18, height: 18),
-          const SizedBox(width: 6),
+          Image.asset(icon, width: 20, height: 20),
+          const SizedBox(width: 8),
           Text(
             label,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
+            style: const TextStyle(
+              color: Color(0xFF673F6E),
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              decoration: TextDecoration.none,
+            ),
           ),
         ],
       ),
@@ -339,15 +354,16 @@ class _InfoChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white24,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: Colors.white38),
+        border: Border.all(color: const Color(0xFFFF699E).withOpacity(0.66), width: 1.8),
       ),
-      child: Text(
-        label,
-        style: const TextStyle(color: Colors.white, fontSize: 13, letterSpacing: 0.4),
+      child: OutlinedText(
+        text: label,
+        fillColor: Color(0xFFFFFFFF),
+        strokeColor: Color(0xFFFF699E),
       ),
     );
   }
@@ -360,43 +376,11 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      title,
-      style: const TextStyle(
-        color: Colors.white,
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-      ),
-    );
-  }
-}
-
-class _RewardPill extends StatelessWidget {
-  const _RewardPill({required this.icon, required this.label});
-
-  final String icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: const Color(0x33FFFFFF),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0x55FFFFFF)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Image(image: AssetImage(icon), width: 18, height: 18),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
-          ),
-        ],
-      ),
+    return OutlinedText(
+      text: title,
+      fontSize: 24,
+      fillColor: Color(0xFFFF699E),
+      strokeColor: Color(0xFFFFFFFF),
     );
   }
 }

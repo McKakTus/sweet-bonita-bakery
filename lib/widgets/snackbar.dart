@@ -1,65 +1,56 @@
 import 'package:flutter/material.dart';
+import 'package:sweetbonitabakery/widgets/outlined_text.dart';
+
+import '../helpers/image_paths.dart';
 
 SnackBar buildAppSnackBar(
   String message, {
   IconData? icon,
-  Color accentColor = const Color(0xFFFFAF28),
+  Color accentColor = const Color(0xFFFF8EBB),
   Duration duration = const Duration(milliseconds: 3200),
 }) {
-  final Color baseColor = const Color(0xFF1B1026);
-  final Color blendedAccent = Color.alphaBlend(
-    accentColor.withOpacity(0.28),
-    baseColor,
-  );
+  final bool isError = accentColor.computeLuminance() < 0.35;
+  final String badgeAsset = isError ? Images.btnActionPink : Images.btnAction;
 
   return SnackBar(
     behavior: SnackBarBehavior.floating,
     backgroundColor: Colors.transparent,
     elevation: 0,
     padding: EdgeInsets.zero,
-    margin: const EdgeInsets.fromLTRB(18, 0, 18, 26),
+    margin: const EdgeInsets.fromLTRB(20, 0, 20, 28),
     duration: duration,
     content: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            baseColor,
-            blendedAccent,
-          ],
-        ),
-        border: Border.all(
-          color: accentColor.withOpacity(0.55),
-          width: 1,
-        ),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(34),
+        border: Border.all(color: accentColor.withValues(alpha: 0.35), width: 1.4),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 36,
-            height: 36,
+            width: 56,
+            height: 56,
             decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: accentColor.withOpacity(0.22),
+              image: DecorationImage(
+                image: AssetImage(badgeAsset),
+                fit: BoxFit.fill,
+              ),
             ),
-            child: Icon(
-              icon ?? Icons.local_cafe,
-              size: 20,
-              color: accentColor,
+            child: Center(
+              child: Icon(
+                icon ?? Icons.local_cafe,
+                size: 24,
+                color: Colors.white,
+              ),
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 16),
           Expanded(
-            child: Text(
-              message,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 15,
-                height: 1.3,
-              ),
+            child: OutlinedText(
+              text: message,
+              fillColor: isError ? const Color(0xFFFF699E) : const Color(0xFF00B8D3),
             ),
           ),
         ],

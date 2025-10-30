@@ -30,7 +30,7 @@ class WheelDisplay extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final double size = MediaQuery.of(context).size.width + 180;
+    final double size = MediaQuery.of(context).size.width + 80;
     final segmentCount = segmentAssets.length;
     final double segmentAngle = (2 * math.pi) / segmentCount;
     final double baseStart = -math.pi / 2 - segmentAngle / 2;
@@ -45,28 +45,31 @@ class WheelDisplay extends StatelessWidget {
           // Main wheel
           AnimatedBuilder(
             animation: controller,
-            builder: (context, child) {
+            builder: (context, _) {
               final angle = rotationAnimation?.value ?? currentRotation;
-              return Transform.rotate(angle: angle, child: child);
-            },
-            child: SizedBox(
-              width: size,
-              height: size,
-              child: Stack(
-                children: [
-                  CustomPaint(
-                    painter: WheelPainter(segmentCount: segmentCount),
-                    child: SizedBox(width: size, height: size),
+              return Transform.rotate(
+                angle: angle,
+                child: SizedBox(
+                  width: size,
+                  height: size,
+                  child: Stack(
+                    children: [
+                      CustomPaint(
+                        painter: WheelPainter(segmentCount: segmentCount),
+                        child: SizedBox(width: size, height: size),
+                      ),
+                      for (var i = 0; i < segmentCount; i++)
+                        _WheelSegmentImage(
+                          assetPath: segmentAssets[i],
+                          angle: baseStart + i * segmentAngle + segmentAngle / 2,
+                          radius: radius,
+                          wheelRotation: angle,
+                        ),
+                    ],
                   ),
-                  for (var i = 0; i < segmentCount; i++)
-                    _WheelSegmentImage(
-                      assetPath: segmentAssets[i],
-                      angle: baseStart + i * segmentAngle + segmentAngle / 2,
-                      radius: radius,
-                    ),
-                ],
-              ),
-            ),
+                ),
+              );
+            },
           ),
 
           // Outer ring
@@ -105,11 +108,13 @@ class _WheelSegmentImage extends StatelessWidget {
     required this.assetPath,
     required this.angle,
     required this.radius,
+    required this.wheelRotation,
   });
 
   final String assetPath;
   final double angle;
   final double radius;
+  final double wheelRotation;
 
   @override
   Widget build(BuildContext context) {
@@ -121,24 +126,27 @@ class _WheelSegmentImage extends StatelessWidget {
     return Positioned(
       left: centerX - imageSize / 2,
       top: centerY - imageSize / 2,
-      child: SizedBox(
-        width: imageSize,
-        height: imageSize,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x33000000),
-                blurRadius: 12,
-                offset: Offset(0, 6),
+      child: Transform.rotate(
+        angle: -wheelRotation,
+        child: SizedBox(
+          width: imageSize,
+          height: imageSize,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x88E59A21),
+                  blurRadius: 12,
+                  offset: Offset(0, 6),
+                ),
+              ],
+            ),
+            child: ClipOval(
+              child: Image.asset(
+                assetPath,
+                fit: BoxFit.cover,
               ),
-            ],
-          ),
-          child: ClipOval(
-            child: Image.asset(
-              assetPath,
-              fit: BoxFit.cover,
             ),
           ),
         ),

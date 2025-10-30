@@ -8,6 +8,7 @@ import '../helpers/link.dart';
 import '../widgets/header.dart';
 import '../widgets/stroke_text.dart';
 import '../widgets/primary_button.dart';
+import '../widgets/bottom_navbar.dart';
 
 import '../providers/player_progress_provider.dart';
 import '../providers/storage_providers.dart';
@@ -15,6 +16,10 @@ import '../providers/storage_providers.dart';
 import 'profile_screen.dart';
 import 'web_screen.dart';
 import 'login_screen.dart';
+import 'home_screen.dart';
+import 'spin_screen.dart';
+import 'stats_screen.dart';
+import 'recipe_shop_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -36,6 +41,16 @@ class SettingsScreen extends ConsumerWidget {
 
         Scaffold(
           backgroundColor: Colors.transparent,
+          extendBody: true,
+          bottomNavigationBar: SafeArea(
+            top: false,
+            bottom: false,
+            minimum: EdgeInsets.zero,
+            child: BottomNavbar(
+              current: NavItem.settings,
+              onTap: (item) => _handleNavTap(context, item),
+            ),
+          ),
           body: progressAsync.when(
             data: (progress) => profileAsync.when(
               data: (profile) {
@@ -58,59 +73,61 @@ class SettingsScreen extends ConsumerWidget {
                       onStatsTap: () => Navigator.of(context).pop(),
                     ),
                     Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 56),
-                        child: Column(
-                          children: [
-                            const SizedBox(height: 46),
-                            const StrokeText(
-                              text: 'Settings',
-                              fontSize: 44,
-                              strokeColor: Color(0xFFD8D5EA),
-                              fillColor: Colors.white,
-                              shadowColor: Color(0xFF46557B),
-                              shadowBlurRadius: 4,
-                              shadowOffset: Offset(0, 3),
-                            ),
-                            const SizedBox(height: 16),
-                            const Text(
-                              'Tune your bakery profile, adjust your preferences, and review the fine print.',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.white60, fontSize: 16),
-                            ),
-                            const SizedBox(height: 36),
-                            MenuButton(
-                              text: 'View Profile',
-                              onPressed: () => Navigator.of(
-                                context,
-                              ).pushNamed(ProfileScreen.routeName),
-                            ),
-                            const SizedBox(height: 20),
-                            MenuButton(
-                              text: 'Privacy Policy',
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => WebScreen(
-                                    title: 'Privacy Policy',
-                                    link: AppLinks.privacyPolicy,
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 46),
+                          const StrokeText(
+                            text: 'Settings',
+                            fontSize: 46,
+                          ),
+                          const SizedBox(height: 16),
+                          const StrokeText(
+                            text: 'Tune your profile, adjust your preferences,\n and review the fine print',
+                            textAlign: TextAlign.center,
+                            fontSize: 16,
+                            height: 1.4,
+                            strokeWidth: 2,
+                            shadowOffset: Offset(0, 2),
+                          ),
+                          const SizedBox(height: 36),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 44),
+                            child: Column(
+                              children: [
+                                MenuButton(
+                                  text: 'View Profile',
+                                  onPressed: () => Navigator.of(
+                                    context,
+                                  ).pushNamed(ProfileScreen.routeName),
+                                ),
+                                const SizedBox(height: 20),
+                                MenuButton(
+                                  text: 'Privacy Policy',
+                                  onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) => WebScreen(
+                                        title: 'Privacy Policy',
+                                        link: AppLinks.privacyPolicy,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            MenuButton(
-                              text: 'Terms & Conditions',
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => WebScreen(
-                                    title: 'Terms & Conditions',
-                                    link: AppLinks.terms,
+                                const SizedBox(height: 20),
+                                MenuButton(
+                                  text: 'Terms & Conditions',
+                                  onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) => WebScreen(
+                                        title: 'Terms & Conditions',
+                                        link: AppLinks.terms,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -128,6 +145,26 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
+void _handleNavTap(BuildContext context, NavItem item) {
+  if (item == NavItem.settings) return;
+  switch (item) {
+    case NavItem.home:
+      Navigator.of(context).pushNamed(HomeScreen.routeName);
+      return;
+    case NavItem.shop:
+      Navigator.of(context).pushNamed(RecipeShopScreen.routeName);
+      break;
+    case NavItem.wheel:
+      Navigator.of(context).pushNamed(SpinScreen.routeName);
+      break;
+    case NavItem.stats:
+      Navigator.of(context).pushNamed(StatsScreen.routeName);
+      break;
+    case NavItem.settings:
+      break;
+  }
+}
+
 class MenuButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
@@ -140,9 +177,7 @@ class MenuButton extends StatelessWidget {
       label: text,
       onPressed: onPressed,
       uppercase: true,
-      textStyle: const TextStyle(
-        fontSize: 22,
-      ),
+      fontSize: 24,
     );
   }
 }

@@ -135,24 +135,21 @@ class _SpinScreenState extends ConsumerState<SpinScreen>
         ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: const EdgeInsets.fromLTRB(24, 28, 24, 0),
             child: Column(
               children: [
-                const SizedBox(height: 44),
                 const StrokeText(
-                  text: 'SPIN FOR A RECIPE',
-                  fontSize: 36,
-                  strokeColor: Color(0xFFD8D5EA),
-                  fillColor: Colors.white,
-                  shadowColor: Color(0xFF46557B),
-                  shadowBlurRadius: 4,
-                  shadowOffset: Offset(0, 3),
+                  text: 'Spin for a Recipe!',
+                  fontSize: 42,
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Discover your next bake! Spin to\n reveal a featured recipe',
+                const StrokeText(
+                  text: 'Discover your next bake! Spin to\n reveal a featured recipe',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70, fontSize: 16),
+                  fontSize: 18,
+                  height: 1.4,
+                  strokeWidth: 2,
+                  shadowOffset: Offset(0, 2),
                 ),
                 const SizedBox(height: 24),
                 Expanded(
@@ -380,9 +377,9 @@ class _WheelDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width + 180;
+    final screenWidth = MediaQuery.of(context).size.width + 80;
     final wheelSize = screenWidth;
-    final visibleHeight = wheelSize * 0.85;
+    final visibleHeight = wheelSize * 1.1;
 
     return SizedBox(
       width: double.infinity,

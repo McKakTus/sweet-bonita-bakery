@@ -20,7 +20,7 @@
       "Divide batter into tins and bake 18-20 minutes until golden.",
       "Cool on a rack and drizzle with optional glaze."
     ],
-    "image": "assets/images/cakes/ico_classic_vanilla.png",
+    "image": "assets/images/cakes/ico_blueberry_cupcake.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -48,7 +48,7 @@
       "Divide batter into tins and bake 18-20 minutes until golden.",
       "Cool on a rack and drizzle with optional glaze."
     ],
-    "image": "assets/images/cakes/ico_chocolate_fudge.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -76,7 +76,7 @@
       "Fold in the cinnamon ribbon and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_classic_vanilla.png",
+    "image": "assets/images/cakes/ico_mocha_espresso.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -104,7 +104,7 @@
       "Shape dough with lemon zest and poppy seeds folded in or on top.",
       "Bake at 200°C until crusty and golden."
     ],
-    "image": "assets/images/cakes/ico_cookies_&_cream.png",
+    "image": "assets/images/cakes/ico_lemon_zest.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -131,7 +131,7 @@
       "Fold in dark chocolate chunks mix-ins.",
       "Scoop onto trays and bake 10-12 minutes until edges set."
     ],
-    "image": "assets/images/cakes/ico_lemon_zest.png",
+    "image": "assets/images/cakes/ico_cookies_&_cream.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -157,7 +157,7 @@
       "Whisk filling ingredients with salted caramel swirls and pour over crust.",
       "Bake 22-25 minutes until set and cool completely before slicing."
     ],
-    "image": "assets/images/cakes/ico_matcha_green_tea.png",
+    "image": "assets/images/cakes/ico_salted_caramel.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -185,7 +185,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_red_berry_dots.png",
+    "image": "assets/images/cakes/ico_matcha_green_tea.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -213,7 +213,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_red_velvet.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -241,7 +241,7 @@
       "Fold in the vanilla bean specks and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_salted_caramel.png",
+    "image": "assets/images/cakes/ico_classic_vanilla.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -269,7 +269,7 @@
       "Bake until a tester comes out clean, about 40 minutes.",
       "Cool slightly and top with glaze or sugar."
     ],
-    "image": "assets/images/cakes/ico_strawberry_shortcake.png",
+    "image": "assets/images/cakes/ico_apple_cinnamon_crumble.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -295,7 +295,7 @@
       "Whisk filling ingredients with blueberry compote and pour over crust.",
       "Bake 22-25 minutes until set and cool completely before slicing."
     ],
-    "image": "assets/images/cakes/ico_chocolate_fudge.png",
+    "image": "assets/images/cakes/ico_blueberry_cheesecake.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -321,7 +321,7 @@
       "Spoon filling into shell and top with raspberry lemon curd.",
       "Chill 30 minutes before slicing."
     ],
-    "image": "assets/images/cakes/ico_classic_vanilla.png",
+    "image": "assets/images/cakes/ico_strawberry_lemonade.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -349,7 +349,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_cookies_&_cream.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -376,7 +376,7 @@
       "Fold in toasted coconut mix-ins.",
       "Scoop onto trays and bake 10-12 minutes until edges set."
     ],
-    "image": "assets/images/cakes/ico_lemon_zest.png",
+    "image": "assets/images/cakes/ico_pineapple_coconut.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -404,7 +404,7 @@
       "Shape dough with ripe bananas and walnuts folded in or on top.",
       "Bake at 200°C until crusty and golden."
     ],
-    "image": "assets/images/cakes/ico_matcha_green_tea.png",
+    "image": "assets/images/cakes/ico_banana_walnut.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -430,7 +430,7 @@
       "Fold the matcha pastry cream into the cream filling.",
       "Pipe filling into cooled shells and finish with glaze or dusting."
     ],
-    "image": "assets/images/cakes/ico_red_berry_dots.png",
+    "image": "assets/images/cakes/ico_matcha_green_tea.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -458,7 +458,7 @@
       "Fold in the fresh strawberries and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_red_velvet.png",
+    "image": "assets/images/cakes/ico_strawberry_shortcake.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -484,7 +484,7 @@
       "Whisk filling ingredients with bright lemon custard and pour over crust.",
       "Bake 22-25 minutes until set and cool completely before slicing."
     ],
-    "image": "assets/images/cakes/ico_salted_caramel.png",
+    "image": "assets/images/cakes/ico_lemon_zest.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -512,7 +512,7 @@
       "Bake until a tester comes out clean, about 40 minutes.",
       "Cool slightly and top with glaze or sugar."
     ],
-    "image": "assets/images/cakes/ico_strawberry_shortcake.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -540,7 +540,7 @@
       "Divide batter into tins and bake 18-20 minutes until golden.",
       "Cool on a rack and drizzle with optional glaze."
     ],
-    "image": "assets/images/cakes/ico_chocolate_fudge.png",
+    "image": "assets/images/cakes/ico_red_berry_dots.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 0,
@@ -566,7 +566,7 @@
       "Fold the pistachio rose filling into the cream filling.",
       "Pipe filling into cooled shells and finish with glaze or dusting."
     ],
-    "image": "assets/images/cakes/ico_classic_vanilla.png",
+    "image": "assets/images/cakes/ico_funfetti_cupcake.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -594,7 +594,7 @@
       "Fold in the kirsch-soaked cherries and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_cookies_&_cream.png",
+    "image": "assets/images/cakes/ico_chocolate_fudge.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -620,7 +620,7 @@
       "Whisk filling ingredients with espresso mascarpone and pour over crust.",
       "Bake 22-25 minutes until set and cool completely before slicing."
     ],
-    "image": "assets/images/cakes/ico_lemon_zest.png",
+    "image": "assets/images/cakes/ico_mocha_espresso.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -648,7 +648,7 @@
       "Shape dough with active sourdough starter folded in or on top.",
       "Bake at 200°C until crusty and golden."
     ],
-    "image": "assets/images/cakes/ico_matcha_green_tea.png",
+    "image": "assets/images/cakes/ico_classic_vanilla.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -674,7 +674,7 @@
       "Fold the almond frangipane into the cream filling.",
       "Pipe filling into cooled shells and finish with glaze or dusting."
     ],
-    "image": "assets/images/cakes/ico_red_berry_dots.png",
+    "image": "assets/images/cakes/ico_raspberry_almond.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -702,7 +702,7 @@
       "Fold in the toasted hazelnut ganache and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_red_velvet.png",
+    "image": "assets/images/cakes/ico_chocolate_fudge.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -729,7 +729,7 @@
       "Fold in ginger spice mix mix-ins.",
       "Scoop onto trays and bake 10-12 minutes until edges set."
     ],
-    "image": "assets/images/cakes/ico_salted_caramel.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -757,7 +757,7 @@
       "Fold in the citrus zest and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_strawberry_shortcake.png",
+    "image": "assets/images/cakes/ico_lemon_zest.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -785,7 +785,7 @@
       "Bake until a tester comes out clean, about 40 minutes.",
       "Cool slightly and top with glaze or sugar."
     ],
-    "image": "assets/images/cakes/ico_chocolate_fudge.png",
+    "image": "assets/images/cakes/ico_raspberry_almond.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -813,7 +813,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_classic_vanilla.png",
+    "image": "assets/images/cakes/ico_matcha_green_tea.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -841,7 +841,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_cookies_&_cream.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -869,7 +869,7 @@
       "Fold in the dark chocolate mousse and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_lemon_zest.png",
+    "image": "assets/images/cakes/ico_chocolate_fudge.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -896,7 +896,7 @@
       "Fold in cranberries and orange zest mix-ins.",
       "Scoop onto trays and bake 10-12 minutes until edges set."
     ],
-    "image": "assets/images/cakes/ico_matcha_green_tea.png",
+    "image": "assets/images/cakes/ico_red_berry_dots.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -924,7 +924,7 @@
       "Divide batter into tins and bake 18-20 minutes until golden.",
       "Cool on a rack and drizzle with optional glaze."
     ],
-    "image": "assets/images/cakes/ico_red_berry_dots.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -979,7 +979,7 @@
       "Fold in lavender honey mix-ins.",
       "Scoop onto trays and bake 10-12 minutes until edges set."
     ],
-    "image": "assets/images/cakes/ico_salted_caramel.png",
+    "image": "assets/images/cakes/ico_blackberry_lavender.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1007,7 +1007,7 @@
       "Bake until a tester comes out clean, about 40 minutes.",
       "Cool slightly and top with glaze or sugar."
     ],
-    "image": "assets/images/cakes/ico_strawberry_shortcake.png",
+    "image": "assets/images/cakes/ico_apple_cinnamon_crumble.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1035,7 +1035,7 @@
       "Shape dough with dark rye flour folded in or on top.",
       "Bake at 200°C until crusty and golden."
     ],
-    "image": "assets/images/cakes/ico_chocolate_fudge.png",
+    "image": "assets/images/cakes/ico_salted_caramel.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1062,7 +1062,7 @@
       "Fold in espresso hazelnut cream mix-ins.",
       "Scoop onto trays and bake 10-12 minutes until edges set."
     ],
-    "image": "assets/images/cakes/ico_classic_vanilla.png",
+    "image": "assets/images/cakes/ico_mocha_espresso.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1088,7 +1088,7 @@
       "Whisk filling ingredients with mango coconut puree and pour over crust.",
       "Bake 22-25 minutes until set and cool completely before slicing."
     ],
-    "image": "assets/images/cakes/ico_cookies_&_cream.png",
+    "image": "assets/images/cakes/ico_mango_passionfruit.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1143,7 +1143,7 @@
       "Shape dough with espresso chocolate swirl folded in or on top.",
       "Bake at 200°C until crusty and golden."
     ],
-    "image": "assets/images/cakes/ico_matcha_green_tea.png",
+    "image": "assets/images/cakes/ico_mocha_espresso.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1169,7 +1169,7 @@
       "Spoon filling into shell and top with poached pears.",
       "Chill 30 minutes before slicing."
     ],
-    "image": "assets/images/cakes/ico_red_berry_dots.png",
+    "image": "assets/images/cakes/ico_raspberry_almond.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1197,7 +1197,7 @@
       "Fold in the blackberry ricotta and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_red_velvet.png",
+    "image": "assets/images/cakes/ico_blueberry_cheesecake.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1225,7 +1225,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_salted_caramel.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1251,7 +1251,7 @@
       "Fold the pistachio cardamom syrup into the cream filling.",
       "Pipe filling into cooled shells and finish with glaze or dusting."
     ],
-    "image": "assets/images/cakes/ico_strawberry_shortcake.png",
+    "image": "assets/images/cakes/ico_matcha_green_tea.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 150,
@@ -1276,7 +1276,7 @@
       "Swirl in blackberry lavender swirl and transfer to a freezer-safe pan.",
       "Freeze 6 hours then assemble sandwiches or bars."
     ],
-    "image": "assets/images/cakes/ico_chocolate_fudge.png",
+    "image": "assets/images/cakes/ico_blackberry_lavender.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1302,7 +1302,7 @@
       "Whisk filling ingredients with toasted marshmallow and pour over crust.",
       "Bake 22-25 minutes until set and cool completely before slicing."
     ],
-    "image": "assets/images/cakes/ico_classic_vanilla.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1328,7 +1328,7 @@
       "Fold the black sesame paste into the cream filling.",
       "Pipe filling into cooled shells and finish with glaze or dusting."
     ],
-    "image": "assets/images/cakes/ico_cookies_&_cream.png",
+    "image": "assets/images/cakes/ico_chocolate_fudge.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1356,7 +1356,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_lemon_zest.png",
+    "image": "assets/images/cakes/ico_red_velvet.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1382,7 +1382,7 @@
       "Spoon filling into shell and top with vanilla bean custard.",
       "Chill 30 minutes before slicing."
     ],
-    "image": "assets/images/cakes/ico_matcha_green_tea.png",
+    "image": "assets/images/cakes/ico_classic_vanilla.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1408,7 +1408,7 @@
       "Fold the hazelnut praline cream into the cream filling.",
       "Pipe filling into cooled shells and finish with glaze or dusting."
     ],
-    "image": "assets/images/cakes/ico_red_berry_dots.png",
+    "image": "assets/images/cakes/ico_chocolate_fudge.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 150,
@@ -1463,7 +1463,7 @@
       "Fold in coconut lime mix-ins.",
       "Scoop onto trays and bake 10-12 minutes until edges set."
     ],
-    "image": "assets/images/cakes/ico_salted_caramel.png",
+    "image": "assets/images/cakes/ico_pineapple_coconut.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 60,
@@ -1491,7 +1491,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_strawberry_shortcake.png",
+    "image": "assets/images/cakes/ico_salted_caramel.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1519,7 +1519,7 @@
       "Fold in the chai spice and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_chocolate_fudge.png",
+    "image": "assets/images/cakes/ico_mocha_espresso.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1547,7 +1547,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_classic_vanilla.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1575,7 +1575,7 @@
       "Fold in the pistachio baklava shards and pour into pans.",
       "Bake 25-30 minutes, cool, and frost as desired."
     ],
-    "image": "assets/images/cakes/ico_cookies_&_cream.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 150,
@@ -1600,7 +1600,7 @@
       "Swirl in blueberry basil and transfer to a freezer-safe pan.",
       "Freeze 6 hours then assemble sandwiches or bars."
     ],
-    "image": "assets/images/cakes/ico_lemon_zest.png",
+    "image": "assets/images/cakes/ico_ice_cream_sundae.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1626,7 +1626,7 @@
       "Fold the chocolate cherry jam into the cream filling.",
       "Pipe filling into cooled shells and finish with glaze or dusting."
     ],
-    "image": "assets/images/cakes/ico_matcha_green_tea.png",
+    "image": "assets/images/cakes/ico_red_velvet.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1654,7 +1654,7 @@
       "Shape or roll as desired and bake 15-18 minutes until browned.",
       "Brush with herb butter and serve warm."
     ],
-    "image": "assets/images/cakes/ico_red_berry_dots.png",
+    "image": "assets/images/cakes/ico_matcha_green_tea.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 120,
@@ -1681,7 +1681,7 @@
       "Fold in chai spice mix-ins.",
       "Scoop onto trays and bake 10-12 minutes until edges set."
     ],
-    "image": "assets/images/cakes/ico_red_velvet.png",
+    "image": "assets/images/cakes/ico_popcorn_caramel_drip.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,
@@ -1709,7 +1709,7 @@
       "Bake until a tester comes out clean, about 40 minutes.",
       "Cool slightly and top with glaze or sugar."
     ],
-    "image": "assets/images/cakes/ico_salted_caramel.png",
+    "image": "assets/images/cakes/ico_mango_passionfruit.png",
     "rewardCoins": 0,
     "rewardXp": 0,
     "price": 90,

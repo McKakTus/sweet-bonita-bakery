@@ -5,9 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../helpers/image_paths.dart';
 import '../providers/player_progress_provider.dart';
 import '../providers/storage_providers.dart';
-import '../widgets/snackbar.dart';
+import '../widgets/input.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stroke_text.dart';
+import '../widgets/snackbar.dart';
 
 import 'home_screen.dart';
 import 'login_screen.dart';
@@ -62,7 +63,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
         buildAppSnackBar(
           'Baker "$trimmedName" already exists. Try logging in.',
           icon: Icons.error_outline_rounded,
-          accentColor: const Color(0xFFFF6E6E),
+          accentColor: const Color(0xFFFF699E),
         ),
       );
       return;
@@ -122,28 +123,18 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                           child: Column(
                             children: [
                               const StrokeText(
-                                text: 'WELCOME, BAKER',
-                                fontSize: 36, 
-                                strokeColor: Color(0xFFD8D5EA),
-                                fillColor: Colors.white,
-                                shadowColor: Color(0xFF46557B),
-                                shadowBlurRadius: 2,
+                                text: 'Create Profile',
+                                fontSize: 42, 
+                              ),
+                              const SizedBox(height: 18),
+                              StrokeText(
+                                text: 'Choose your chef look and name your signature style',
+                                fontSize: 16,
+                                textAlign: TextAlign.center,
+                                strokeWidth: 2,
                                 shadowOffset: Offset(0, 2),
                               ),
-
-                              const SizedBox(height: 18),
-
-                              const Text(
-                                'Choose your chef look and name your signature style.',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Colors.white54,
-                                  fontSize: 18,
-                                ),
-                              ),
-
                               const SizedBox(height: 36),
-
                               SizedBox(
                                 height: 270,
                                 child: PageView.builder(
@@ -157,9 +148,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                   ),
                                 ),
                               ),
-
                               const SizedBox(height: 24),
-
                               Container(
                                 margin: const EdgeInsets.symmetric(
                                   horizontal: 40,
@@ -168,57 +157,19 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
-                                    TextFormField(
+                                    Input(
                                       controller: _nameController,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 20,
-                                      ),
-                                      decoration: InputDecoration(
-                                        labelText: 'Name',
-                                        labelStyle: const TextStyle(
-                                          color: Color(0xFFFFFFFF),
-                                          fontSize: 18,
-                                        ),
-                                        floatingLabelStyle: TextStyle(
-                                          color: Colors.white,
-                                        ),
-                                        hintText: 'e.g. Sweet Bonita',
-                                        hintStyle: const TextStyle(
-                                          color: Color(0xFFFFFFFF),
-                                        ),
-                                        filled: true,
-                                        fillColor: const Color(0x44FFFFFF),
-                                        contentPadding:
-                                            const EdgeInsets.symmetric(
-                                              horizontal: 20,
-                                              vertical: 18,
-                                            ),
-                                        border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            36,
-                                          ),
-                                          borderSide: const BorderSide(
-                                            color: Color(0xFFD8D5EA),
-                                          ),
-                                        ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            36,
-                                          ),
-                                          borderSide: const BorderSide(
-                                            color: Color(0xFFD8D5EA),
-                                          ),
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            36,
-                                          ),
-                                          borderSide: BorderSide(
-                                            color: Color(0xFFD8D5EA),
-                                          ),
-                                        ),
-                                      ),
+                                      labelText: 'Name',
+                                      hintText: 'e.g. Sweet Bonita',
+                                      textCapitalization:
+                                          TextCapitalization.words,
+                                      textInputAction: TextInputAction.done,
+                                      enabled: !_isSaving,
+                                      onFieldSubmitted: (_) {
+                                        if (!_isSaving) {
+                                          _saveAndContinue();
+                                        }
+                                      },
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().isEmpty) {
@@ -238,19 +189,68 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                                   ],
                                 ),
                               ),
-                            
                               const Spacer(),
-                              
                               TextButton(
                                 onPressed: _isSaving
                                     ? null
-                                    : () => Navigator.of(context)
-                                        .pushReplacementNamed(
+                                    : () => Navigator.of(context).pushReplacementNamed(
                                           LoginScreen.routeName,
                                         ),
-                                child: const Text(
-                                  'Already baking here? Log in',
-                                  style: TextStyle(color: Colors.white70),
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    RichText(
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: 'Already baking here? ',
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontFamily: 'LilitaOne',
+                                              foreground: Paint()
+                                                ..style = PaintingStyle.stroke
+                                                ..strokeWidth = 2
+                                                ..color = const Color(0xFFFFFFFF),
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: 'Log in',
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontFamily: 'LilitaOne',
+                                              foreground: Paint()
+                                                ..style = PaintingStyle.stroke
+                                                ..strokeWidth = 2
+                                                ..color = const Color(0xFFFFFFFF),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    RichText(
+                                      text: const TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: 'Already baking here? ',
+                                            style: TextStyle(
+                                              color: Color(0xFF00B8D3),
+                                              fontSize: 16,
+                                              fontFamily: 'LilitaOne',
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: 'Log in',
+                                            style: TextStyle(
+                                              color: Color(0xFFFF699E),
+                                              fontSize: 16,
+                                              fontFamily: 'LilitaOne',
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
@@ -294,16 +294,33 @@ class _AvatarCard extends StatelessWidget {
       duration: const Duration(milliseconds: 200),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Material(
-          color: const Color(0x34FFFFFF),            
-          clipBehavior: Clip.antiAlias,             
-          shape: RoundedRectangleBorder(             
-            borderRadius: BorderRadius.circular(36),
-            side: BorderSide(
-              color: selected ? const Color(0xFFD8D5EA) : Colors.transparent,
-              width: 4,
+        child: Container(
+          decoration: BoxDecoration(
+          gradient: selected ? const RadialGradient(
+              colors: [
+                Color(0xFFD8D5EA),
+                Color(0xFFFF699E),
+              ],
+              center: Alignment.center,
+              radius: 0.95,
+              stops: [0.47, 1.0],
+            )
+          : const RadialGradient(
+              colors: [
+                Color(0xFFD8D5EA),
+                Color(0xFFFFFFFF),
+              ],
+              center: Alignment.center,
+              radius: 0.85,
+              stops: [0.47, 1.0],
             ),
+          borderRadius: BorderRadius.circular(36),
+          border: Border.all(
+            color: selected ? const Color(0x88FF699E) : const Color(0x22FF699E),  
+            width: 3,
           ),
+        ),
+        clipBehavior: Clip.antiAlias,
           child: AspectRatio(
             aspectRatio: 1,                         
             child: Image.asset(

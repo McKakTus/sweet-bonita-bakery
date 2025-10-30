@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../helpers/image_paths.dart';
+import '../widgets/stroke_text.dart';
 import '../providers/storage_providers.dart';
 import '../widgets/primary_button.dart';
 
@@ -97,7 +98,7 @@ class _PreferenceQuizScreenState extends ConsumerState<PreferenceQuizScreen> {
       children: [
         ImageFiltered(
           imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-          child: Image.asset(Images.backgroundD, fit: BoxFit.cover),
+          child: Image.asset(Images.backgroundA, fit: BoxFit.cover),
         ),
         
         Scaffold(
@@ -109,7 +110,7 @@ class _PreferenceQuizScreenState extends ConsumerState<PreferenceQuizScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildTopBar(context),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 36),
                   _ProgressBar(
                     total: _steps.length,
                     index: _stepIndex,
@@ -128,19 +129,15 @@ class _PreferenceQuizScreenState extends ConsumerState<PreferenceQuizScreen> {
                     label: _stepIndex == _steps.length - 1
                         ? 'Save my tastes'
                         : 'Continue',
-                    uppercase: false,
+                    backgroundAsset: _stepIndex == _steps.length - 1
+                        ? Images.buttonPink
+                        : Images.button,
+                    strokeColor: _stepIndex == _steps.length - 1
+                        ? const Color(0xFFC92B7F)
+                        : const Color(0xFF04909E),
+                    uppercase: true,
                     onPressed: _canContinue ? _handleContinue : null,
                     enabled: _canContinue,
-                    backgroundGradient: const LinearGradient(
-                      colors: [
-                        Color(0xFFFFAF28),
-                        Color(0xFFFF7A7A),
-                      ],
-                    ),
-                    textStyle: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                    ),
                   ),
                 ],
               ),
@@ -154,35 +151,42 @@ class _PreferenceQuizScreenState extends ConsumerState<PreferenceQuizScreen> {
   Widget _buildTopBar(BuildContext context) {
     return Row(
       children: [
-        IconButton(
-          style: IconButton.styleFrom(
-            backgroundColor: Colors.black.withValues(alpha: 0.35),
-          ),
-          onPressed: () {
+        InkWell(
+          onTap: () {
             if (_stepIndex > 0) {
               setState(() => _stepIndex--);
             } else {
               Navigator.of(context).pushReplacementNamed(OnboardingScreen.routeName);
             }
           },
-          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+          child: Ink.image(
+            image: Image.asset(Images.btnAction).image,
+            width: 48,
+            height: 48,
+            fit: BoxFit.fill,
+            child: const Center(
+              child: Icon(
+                Icons.keyboard_arrow_left,
+                color: Colors.white,
+                size: 32,
+              ),
+            ),
+          ),
         ),
         const SizedBox(width: 16),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: const [
-            Text(
-              'Tell us about your bakery',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-              ),
+            StrokeText(
+              text: 'Tell us about your bakery',
+              fontSize: 24,
             ),
-            SizedBox(height: 4),
-            Text(
-              'We’ll tailor spins and offers.',
-              style: TextStyle(color: Colors.white70, fontSize: 14),
+            SizedBox(height: 6),
+            StrokeText(
+              text: 'We’ll tailor spins and offers.',
+              fontSize: 16,
+              strokeWidth: 2,
+              shadowOffset: Offset(0, 2),
             ),
           ],
         ),
@@ -274,11 +278,11 @@ class _ProgressBar extends StatelessWidget {
           final bool isActive = i <= index;
           return Expanded(
             child: Container(
-              height: 6,
+              height: 8,
               margin: EdgeInsets.only(right: i == total - 1 ? 0 : 8),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(999),
-                color: isActive ? const Color(0xFFFFAF28) : Colors.white24,
+                color: isActive ? const Color(0xFFFF699E) : Color(0xFFFFFFFF).withOpacity(0.36),
               ),
             ),
           );
@@ -304,21 +308,36 @@ class _SingleSelectList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          step.title,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-          ),
+        StrokeText(
+          text: step.title,
+          fontSize: 28,
+          strokeColor: Color(0xFF00B8D3),
+          shadowColor: Color(0xFF00B8D3),
         ),
         const SizedBox(height: 12),
-        Text(
-          step.subtitle ?? '',
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 15,
-          ),
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            Text(
+             step.subtitle ?? '',
+              style: TextStyle(
+                fontSize: 16,
+                height: 1.2,
+                foreground: Paint()
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = 2
+                  ..color = const Color(0xFFFFFFFF),
+              ),
+            ),
+            Text(
+              step.subtitle ?? '',
+              style: TextStyle(
+                color: Color(0xFF00B8D3),
+                fontSize: 16,
+                height: 1.2,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 24),
         ...step.options.map(
@@ -355,21 +374,36 @@ class _MultiSelectWrap extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          step.title,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-          ),
+        StrokeText(
+          text: step.title,
+          fontSize: 28,
+          strokeColor: Color(0xFF00B8D3),
+          shadowColor: Color(0xFF00B8D3),
         ),
         const SizedBox(height: 12),
-        Text(
-          step.subtitle ?? '',
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 15,
-          ),
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            Text(
+             step.subtitle ?? '',
+              style: TextStyle(
+                fontSize: 16,
+                height: 1.2,
+                foreground: Paint()
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = 2
+                  ..color = const Color(0xFFFFFFFF),
+              ),
+            ),
+            Text(
+              step.subtitle ?? '',
+              style: TextStyle(
+                color: Color(0xFF00B8D3),
+                fontSize: 16,
+                height: 1.2,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 24),
         Wrap(
@@ -387,9 +421,27 @@ class _MultiSelectWrap extends StatelessWidget {
         ),
         if (step.optional) ...[
           const SizedBox(height: 18),
-          const Text(
-            'Optional — leave blank if everything is welcome.',
-            style: TextStyle(color: Colors.white38, fontSize: 13),
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Text(
+                'Optional — leave blank if everything is welcome.',
+                style: TextStyle(
+                  fontSize: 14,
+                  foreground: Paint()
+                    ..style = PaintingStyle.stroke
+                    ..strokeWidth = 2
+                    ..color = const Color(0xFFFF699E),
+                ),
+              ),
+              Text(
+                'Optional — leave blank if everything is welcome.',
+                style: TextStyle(
+                  color: Color(0xFFFFFFFF),
+                  fontSize: 14,
+                ),
+              ),
+            ],
           ),
         ],
       ],
@@ -417,32 +469,36 @@ class _SelectableCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: selected ? const Color(0xFFFFAF28).withOpacity(0.18) : Colors.white12,
+          color: selected ? const Color(0xFFFF699E).withOpacity(0.18) : Colors.white12,
           border: Border.all(
-            color: selected ? const Color(0xFFFFAF28) : Colors.white24,
+            color: selected ? const Color(0xFFFF699E) : const Color(0xFF00B8D3).withOpacity(0.66),
             width: 2,
           ),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: const Color(0xFFFFAF28).withOpacity(0.4),
-                    blurRadius: 18,
-                    offset: const Offset(0, 10),
-                  ),
-                ]
-              : const [],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: Text(
-                label,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                ),
+              child: Stack(
+                children: [
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 18,
+                      foreground: Paint()
+                        ..style = PaintingStyle.stroke
+                        ..strokeWidth = 2
+                        ..color = selected ? const Color(0xFFFF699E) : const Color(0xFF00B8D3),
+                    ),
+                  ),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: Color(0xFFFFFFFF),
+                      fontSize: 18,
+                    ),
+                  ),
+                ],
               ),
             ),
             AnimatedScale(
@@ -450,7 +506,7 @@ class _SelectableCard extends StatelessWidget {
               scale: selected ? 1.0 : 0.0,
               child: const Icon(
                 Icons.check_circle_rounded,
-                color: Color(0xFFFFAF28),
+                color: Color(0xFFFF699E),
               ),
             ),
           ],
@@ -479,20 +535,33 @@ class _SelectableChip extends StatelessWidget {
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFFFF7A7A).withOpacity(0.2) : Colors.white12,
+          color: selected ? const Color(0xFFFF699E).withOpacity(0.2) : Colors.white12,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: selected ? const Color(0xFFFF7A7A) : Colors.white24,
+            color: selected ? const Color(0xFFFF699E) : const Color(0xFF00B8D3).withOpacity(0.66),
             width: 1.8,
           ),
         ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            fontSize: 15,
-          ),
+        child: Stack(
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 16,
+                foreground: Paint()
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = 2
+                  ..color = selected ? const Color(0xFFFF699E) : const Color(0xFF00B8D3),
+              ),
+            ),
+            Text(
+              label,
+              style: TextStyle(
+                color: Color(0xFFFFFFFF),
+                fontSize: 16,
+              ),
+            ),
+          ],
         ),
       ),
     );

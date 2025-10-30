@@ -5,16 +5,15 @@ class StrokeText extends StatelessWidget {
     super.key,
     required this.text,
     this.fontSize = 32,
-    this.strokeColor = const Color(0xFFD8D5EA),
+    this.strokeColor = const Color(0xFFFF699E),
     this.fillColor = Colors.white,
     this.strokeWidth = 4,
-    this.shadowColor = const Color(0xFF46557B),
-    this.shadowBlurRadius = 2,
-    this.shadowOffset = const Offset(0, 2),
+    this.shadowColor = const Color(0xFFFF699E),
+    this.shadowOffset = const Offset(0, 4),
     this.textAlign,
-    this.maxLines = 1,
     this.overflow,
     this.height,
+    this.maxLines,
   });
 
   final String text;
@@ -23,12 +22,11 @@ class StrokeText extends StatelessWidget {
   final Color fillColor;
   final double strokeWidth;
   final Color shadowColor;
-  final double shadowBlurRadius;
   final Offset shadowOffset;
   final TextAlign? textAlign;
-  final int? maxLines;
   final TextOverflow? overflow;
   final double? height;
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -44,27 +42,27 @@ class StrokeText extends StatelessWidget {
       children: [
         Text(
           text,
-          maxLines: maxLines,
           overflow: overflow,
           textAlign: textAlign,
+          maxLines: maxLines,
           style: baseStyle.copyWith(
             foreground: Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = strokeWidth
+              ..strokeJoin = StrokeJoin.round
               ..color = strokeColor,
           ),
         ),
         Text(
           text,
-          maxLines: maxLines,
           overflow: overflow,
           textAlign: textAlign,
+          maxLines: maxLines,
           style: baseStyle.copyWith(
             color: fillColor,
             shadows: [
               Shadow(
                 color: shadowColor,
-                blurRadius: shadowBlurRadius,
                 offset: shadowOffset,
               ),
             ],

@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/user_recipe.dart';
 final sharedPreferencesProvider = FutureProvider<SharedPreferences>((
   ref,
 ) async {
@@ -64,6 +67,7 @@ const jackpotKeyBase = 'playerJackpotProgress';
 const boostsKeyBase = 'playerBoostInventory';
 const ownedRecipesKeyBase = 'ownedRecipes';
 const cookedRecipesKeyBase = 'cookedRecipes';
+const userRecipesKeyBase = 'userRecipes';
 
 String composeProfileKey(String base, String profileId) => '${base}_$profileId';
 
@@ -107,6 +111,7 @@ Future<void> deleteProfile(SharedPreferences prefs, String profileId) async {
   await prefs.remove(composeProfileKey(usedQuestionsKeyBase, profileId));
   await prefs.remove(composeProfileKey(ownedRecipesKeyBase, profileId));
   await prefs.remove(composeProfileKey(cookedRecipesKeyBase, profileId));
+  await prefs.remove(composeProfileKey(userRecipesKeyBase, profileId));
   final active = prefs.getString(_kActiveProfileKey);
   if (active == profileId) {
     await clearActiveProfile(prefs);
@@ -199,4 +204,39 @@ Future<void> setFirstLaunchComplete(
     return;
   }
   await prefs.setBool(firstLaunchCompleteKey, true);
+}
+
+List<UserRecipe> readUserRecipes(
+  SharedPreferences prefs,
+  String profileId,
+) {
+  final key = composeProfileKey(userRecipesKeyBase, profileId);
+  final raw = prefs.getString(key);
+  if (raw == null || raw.isEmpty) return const <UserRecipe>[];
+  try {
+    final decoded = jsonDecode(raw);
+    if (decoded is! List) return const <UserRecipe>[];
+    return decoded
+        .whereType<Map>()
+        .map(
+          (item) => UserRecipe.fromJson(
+            Map<String, dynamic>.from(item),
+          ),
+        )
+        .toList(growable: false);
+  } catch (_) {
+    return const <UserRecipe>[];
+  }
+}
+
+Future<void> writeUserRecipes(
+  SharedPreferences prefs,
+  String profileId,
+  List<UserRecipe> recipes,
+) async {
+  final key = composeProfileKey(userRecipesKeyBase, profileId);
+  final encoded = jsonEncode(
+    recipes.map((recipe) => recipe.toJson()).toList(growable: false),
+  );
+  await prefs.setString(key, encoded);
 }

@@ -24,52 +24,43 @@ class ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 86 + MediaQuery.paddingOf(context).top,
+      height: MediaQuery.paddingOf(context).top + 112,
       padding: EdgeInsets.only(
-        top: MediaQuery.paddingOf(context).top,
+        top: 20,
         left: 16,
         right: 16,
       ),
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
-        border: const Border(
-          bottom: BorderSide(color: Color(0xFFD8D5EA), width: 5),
+        image: DecorationImage(
+          image: AssetImage(Images.header),
+          fit: BoxFit.fill,
         ),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFACA2BF), Color(0xFF968AAB)],
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x33000000),
-            blurRadius: 10,
-            offset: Offset(0, 6),
-          ),
-        ],
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (showBackButton)
-            IconButton.filled(
-              iconSize: 18,
-              icon: const Icon(
-                Icons.arrow_back_ios_new_rounded,
-                color: Colors.white,
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: () => Navigator.of(context).pop(),
+                child: Ink.image(
+                  image: AssetImage(Images.btnAction),
+                  width: 42,
+                  height: 42,
+                  fit: BoxFit.fill,
+                  child: const Center(
+                    child: Icon(
+                      Icons.keyboard_arrow_left,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                  ),
+                ),
               ),
-            style: IconButton.styleFrom(
-              backgroundColor: const Color(0xFF47356C),
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              padding: const EdgeInsets.all(8),
             ),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
 
-          if (showBackButton) const SizedBox(width: 6),
+          if (showBackButton) const SizedBox(width: 10),
 
           // Avatar
           Container(
@@ -81,13 +72,12 @@ class ProfileHeader extends StatelessWidget {
               gradient: const RadialGradient(
                 colors: [
                   Color(0xFFD8D5EA), 
-                  Color(0xFF978BAC), 
+                  Color(0xFFFF699E), 
                 ],
                 center: Alignment.center,
                 radius: 0.65, 
                 stops: [0.47, 1.0],
               ),
-              
             ),
             clipBehavior: Clip.antiAlias,
             child: ClipRRect(
@@ -113,12 +103,16 @@ class ProfileHeader extends StatelessWidget {
                   children: [
                     StrokeText(
                       text: userName,
-                      strokeColor: Color(0x33232522),
                       fontSize: 24,
+                      fillColor: Color(0xFF00B8D3),
+                      strokeColor: Color(0xFFFFFFFF),
+                      shadowColor: Color(0xFFFFFFFF),
+                      strokeWidth: 3,
+                      shadowOffset: Offset(0, 3),
                     ),
                     const SizedBox(height: 2),
                     FractionallySizedBox(
-                      widthFactor: 0.8,
+                      widthFactor: showBackButton ? 0.8 : 0.65,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -136,7 +130,7 @@ class ProfileHeader extends StatelessWidget {
                               Text(
                                 '${progress.xp} XP',
                                 style: const TextStyle(
-                                  color: Color(0xCC232522),
+                                  color: Color(0xFFFFFFFF),
                                   fontSize: 12,
                                   fontFamily: 'LilitaOne',
                                 ),
@@ -145,12 +139,13 @@ class ProfileHeader extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           ClipRRect(
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: BorderRadius.circular(6),
                             child: LinearProgressIndicator(
                               value: levelInfo.progressRatio,
                               minHeight: 6,
-                              backgroundColor: const Color(0x33232522),
-                              valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFE6B400)),
+                              borderRadius: BorderRadius.circular(6),
+                              backgroundColor: const Color(0x66FFFFFF),
+                              valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF00B8D3)),
                             ),
                           ),
                         ],
@@ -182,7 +177,7 @@ class ProfileHeader extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Image.asset(Images.coin, width: 24),
+                Image.asset(Images.coin, width: 20),
               ],
             ),
           ),

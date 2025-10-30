@@ -13,60 +13,58 @@ class WheelPainter extends CustomPainter {
     final segmentAngle = (2 * math.pi) / segmentCount;
     final baseStart = -math.pi / 2 - segmentAngle / 2;
 
-    // Draw segments
-    const purpleSectionGradient = LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [
-        Color(0xFF7c158c),
-        Color(0xFFa52ebd),
-        Color(0xFF9337b6),
-      ],
-      stops: [0.0, 0.5, 1.0],
-    );
+    Offset polarPoint(double angle, double radiusScale) {
+      final double r = radius * radiusScale;
+      return Offset(
+        center.dx + r * math.cos(angle),
+        center.dy + r * math.sin(angle),
+      );
+    }
 
-    const orangeSectionGradient = LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [
-        Color(0xFFe74d04),
-        Color(0xFFf99c04),
-        Color(0xFFf67a01),
-      ],
-      stops: [0.0, 0.5, 1.0],
-    );
+    const double dividerOuterWidth = 9;
+    const double dividerInnerWidth = 2;
+    const double innerRadiusFactor = 0.25;
+
+    final Rect segmentRect = Rect.fromCircle(center: center, radius: radius);
+    final dividerPaint = Paint()
+      ..style = PaintingStyle.fill
+      ..color = const Color(0xFFE59A21);
 
     for (var i = 0; i < segmentCount; i++) {
       final startAngle = baseStart + i * segmentAngle;
-      
-      // Alternate gradients for segments
-      final gradient = (i % 2 == 0) ? purpleSectionGradient : orangeSectionGradient;
 
-      final segmentRect = Rect.fromCircle(center: center, radius: radius);
-      final gradientPaint = Paint()
+      final segmentPaint = Paint()
         ..style = PaintingStyle.fill
-        ..shader = gradient.createShader(segmentRect);
+        ..color = const Color(0xFFF7F840);
 
       // Draw the segment
-      canvas.drawArc(segmentRect, startAngle, segmentAngle, true, gradientPaint);
+      canvas.drawArc(segmentRect, startAngle, segmentAngle, true, segmentPaint);
 
-      // Draw thick black dividers
-      final borderPaint = Paint()
-        ..style = PaintingStyle.stroke
-        ..color = Color(0xFF9ab1da)
-        ..strokeWidth = 14.0;
-      
-      canvas.drawArc(segmentRect, startAngle, segmentAngle, true, borderPaint);
+      // Draw beveled divider
+      final double dividerAngle = startAngle;
+      final double outerHalfAngle =
+          (dividerOuterWidth / radius) / 2.2; // adjust spread near edge
+      final double innerHalfAngle = (dividerInnerWidth / (radius * innerRadiusFactor)) / 2.4;
 
+      final Offset innerStart =
+          polarPoint(dividerAngle - innerHalfAngle, innerRadiusFactor);
+      final Offset innerEnd =
+          polarPoint(dividerAngle + innerHalfAngle, innerRadiusFactor);
+      final Offset outerEnd = polarPoint(dividerAngle + outerHalfAngle, 1.0);
+      final Offset outerStart = polarPoint(dividerAngle - outerHalfAngle, 1.0);
+
+      final Path dividerPath = Path()
+        ..moveTo(
+          innerStart.dx,
+          innerStart.dy,
+        )
+        ..lineTo(innerEnd.dx, innerEnd.dy)
+        ..lineTo(outerEnd.dx, outerEnd.dy)
+        ..lineTo(outerStart.dx, outerStart.dy)
+        ..close();
+
+      canvas.drawPath(dividerPath, dividerPaint);
     }
-
-    // Draw outer black border
-    final outerBorderPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..color = Colors.black
-      ..strokeWidth = 8.0;
-    
-    canvas.drawCircle(center, radius - 4, outerBorderPaint);
   }
 
   @override

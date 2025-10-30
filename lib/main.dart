@@ -24,7 +24,7 @@ class SweetBonitaBakeryApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFFF79FBF),
+      seedColor: const Color(0xFFFF699E),
       brightness: Brightness.dark,
     );
 

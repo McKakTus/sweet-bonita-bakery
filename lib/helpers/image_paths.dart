@@ -2,6 +2,7 @@ class Images {
   static const String _path = 'assets/images';
 
   static const String logo = '$_path/logo.png';
+  static const String logoIcon = '$_path/icon.png';
   static const String backgroundA = '$_path/backgrounds/background_a.png';
   static const String backgroundB = '$_path/backgrounds/background_b.png';
   static const String backgroundC = '$_path/backgrounds/background_c.png';
@@ -9,6 +10,13 @@ class Images {
   static const String coin = '$_path/ico_coin.png';
   static const String xp = '$_path/ico_xp.png';
   static const String wheelOuterRing = '$_path/wheel_outer_ring.png';
+  static const String button = '$_path/button.png';
+  static const String buttonPink = '$_path/button_pink.png';
+  static const String btnAction = '$_path/btn_action.png';
+  static const String btnActionPink = '$_path/btn_action_pink.png';
+  static const String btnSmall = '$_path/button_small.png';
+  static const String header = '$_path/header_1.png';
+  static const String footer = '$_path/footer.png';
 
   static const String onboardingSpin = '$_path/onboarding/onboarding_1.png';
   static const String onboardingDisplay = '$_path/onboarding/onboarding_2.png';
@@ -40,5 +48,18 @@ class Images {
     '$_path/cakes/ico_red_velvet.png',
     '$_path/cakes/ico_salted_caramel.png',
     '$_path/cakes/ico_strawberry_shortcake.png',
+    '$_path/cakes/ico_apple_cinnamon_crumble.png',
+    '$_path/cakes/ico_banana_walnut.png',
+    '$_path/cakes/ico_blackberry_lavender.png',
+    '$_path/cakes/ico_blueberry_cheesecake.png',
+    '$_path/cakes/ico_blueberry_cupcake.png',
+    '$_path/cakes/ico_funfetti_cupcake.png',
+    '$_path/cakes/ico_ice_cream_sundae.png',
+    '$_path/cakes/ico_mango_passionfruit.png',
+    '$_path/cakes/ico_mocha_espresso.png',
+    '$_path/cakes/ico_pineapple_coconut.png',
+    '$_path/cakes/ico_popcorn_caramel_drip.png',
+    '$_path/cakes/ico_raspberry_almond.png',
+    '$_path/cakes/ico_strawberry_lemonade.png',
   ];
 }

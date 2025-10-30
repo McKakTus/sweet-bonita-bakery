@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sweetbonitabakery/widgets/stroke_text.dart';
 
 import '../helpers/image_paths.dart';
 import '../providers/storage_providers.dart';
@@ -27,21 +28,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       title: 'Spin up a star recipe',
       description:
           'Let the bakery wheel choose your next show-stopping bake. Each spin reveals a fresh challenge and tasty rewards.',
-      accentColor: Color(0xFFFFAF28),
+      accentColor: Color(0xFFFF699E),
     ),
     _OnboardingSlide(
       imageAsset: Images.onboardingDisplay,
       title: 'Grow your dessert case',
       description:
           'Unlock Chef Specials, earn coins, and fill your display with signature treats that customers crave.',
-      accentColor: Color(0xFF6DD3FF),
+      accentColor: Color(0xFFFF699E),
     ),
     _OnboardingSlide(
       imageAsset: Images.onboardingCelebrate,
       title: 'Share sweet moments',
       description:
           'Level up your bakery, celebrate milestones, and keep guests coming back for more sugar-dusted fun.',
-      accentColor: Color(0xFF00F5A0),
+      accentColor: Color(0xFFFF699E),
     ),
   ];
 
@@ -64,18 +65,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       children: [
         ImageFiltered(
           imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-          child: Image.asset(Images.backgroundD, fit: BoxFit.cover),
+          child: Image.asset(Images.backgroundA, fit: BoxFit.cover),
         ),
 
         Scaffold(
           backgroundColor: Colors.transparent,
           body: SafeArea(
+            bottom: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
               child: Column(
                 children: [
                   _buildTopBar(context),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
                   Expanded(
                     child: PageView.builder(
                       controller: _pageController,
@@ -97,25 +99,41 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     label: _pageIndex == _slides.length - 1
                         ? 'Let’s bake'
                         : 'Continue',
-                    uppercase: false,
+                    backgroundAsset: _pageIndex == _slides.length - 1
+                        ? Images.buttonPink
+                        : Images.button,
+                    strokeColor: _pageIndex == _slides.length - 1
+                      ? const Color(0xFFC92B7F)
+                      : const Color(0xFF04909E),
+                    uppercase: true,
                     onPressed: _handleContinue,
-                    backgroundGradient: LinearGradient(
-                      colors: [
-                        _slides[_pageIndex].accentColor.withOpacity(0.85),
-                        const Color(0xFFFF8A65),
-                      ],
-                    ),
-                    textStyle: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                    ),
                   ),
                   const SizedBox(height: 12),
                   TextButton(
                     onPressed: _completeOnboarding,
-                    child: const Text(
-                      'Skip for now',
-                      style: TextStyle(color: Colors.white70, fontSize: 15),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Text(
+                          'Skip for now',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 16,
+                            foreground: Paint()
+                              ..style = PaintingStyle.stroke
+                              ..strokeWidth = 2
+                              ..color = const Color(0xFFFFFFFF),
+                          ),
+                        ),
+                        Text(
+                          'Skip for now',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Color(0xFFFF699E),
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -129,53 +147,22 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Widget _buildTopBar(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Row(
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: const Icon(
-                Icons.cake_rounded,
-                color: Colors.white,
-              ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: const [
+            StrokeText(
+              text: 'Sweet Bonita Bakery',
             ),
-            const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(
-                  'Sweet Bonita Bakery',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 2),
-                Text(
-                  'A cozy world of sugar & sparkle',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
+            SizedBox(height: 6),
+            StrokeText(
+              text: 'A Cozy World Of Sugar & Sparkle',
+              fontSize: 16,
+              strokeWidth: 2,
+              shadowOffset: Offset(0, 2),
             ),
           ],
-        ),
-        Text(
-          '${_pageIndex + 1}/${_slides.length}',
-          style: const TextStyle(
-            color: Colors.white60,
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ],
     );
@@ -227,48 +214,78 @@ class _OnboardingSlideView extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: slide.accentColor.withOpacity(0.12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Image.asset(
-                  slide.imageAsset,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) {
-                    return _SlidePlaceholder(
-                      accent: slide.accentColor,
-                      assetPath: slide.imageAsset,
-                    );
-                  },
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(36),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.white, 
+                  offset: Offset(0, 7),
+                  blurRadius: 0, 
+                  spreadRadius: 0,
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(36),
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Color(0xFF00B8D3),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(32),
+                    child: Image.asset(
+                      slide.imageAsset,
+                      fit: BoxFit.fill,
+                      errorBuilder: (context, error, stackTrace) {
+                        return _SlidePlaceholder(
+                          accent: slide.accentColor,
+                          assetPath: slide.imageAsset,
+                        );
+                      },
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
         ),
         const SizedBox(height: 32),
-        Text(
-          slide.title,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-          ),
+        StrokeText(
+          text: slide.title,
+          fontSize: 32,
+          strokeColor: Color(0xFF00B8D3),
+          shadowColor: Color(0xFF00B8D3),
         ),
         const SizedBox(height: 12),
-        Text(
-          slide.description,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 15,
-            height: 1.4,
-          ),
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            Text(
+             slide.description,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16,
+                height: 1.2,
+                foreground: Paint()
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = 2
+                  ..color = const Color(0xFFFFFFFF),
+              ),
+            ),
+            Text(
+              slide.description,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Color(0xFF00B8D3),
+                fontSize: 16,
+                height: 1.2,
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -328,7 +345,7 @@ class _SlideIndicator extends StatelessWidget {
             height: 10,
             margin: const EdgeInsets.symmetric(horizontal: 5),
             decoration: BoxDecoration(
-              color: isActive ? accent : Colors.white24,
+              color: isActive ? accent : Color(0xFF00B8D3).withOpacity(0.22),
               borderRadius: BorderRadius.circular(999),
             ),
           );
