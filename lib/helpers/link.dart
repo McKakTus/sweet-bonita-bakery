@@ -1,7 +1,7 @@
 class AppLinks {
   static String privacyPolicy =
-      'https://www.privacypolicies.com/live/';
+      'https://sweetbonitabakery.org/privacy-policy/';
 
   static String terms =
-      'https://app.websitepolicies.com/policies/view/';
+      'https://sweetbonitabakery.org/terms/';
 }
